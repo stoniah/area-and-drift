@@ -82,7 +82,11 @@ The result accounts for the shift between the sampled integer frequencies and th
 
 [Two jump sizes suffice at infinitely many caps](drift-resonance.md). The leading dissipation coefficient at small rotation has an explicit efficiency envelope. Equality occurs at a discrete sequence labeled by odd integers $N\ge3$, with strict gaps in between. At each such cap there are infinitely many exact exposed points of the numerical region. An oriented $N$-cycle realizes them with numerical radius one and uses the fewest possible vertices. No finite operator contraction realizes any of these points. The cycle has constant diagonal, so the construction need not be a Markov Laplacian.
 
-[The sharp small-rotation efficiency is also a global bound](drift-global.md) for every cap. With $C(M)$ the optimal real-line moment ratio, the entire normalized numerical region satisfies $y^2\le 2C(M)x$, strictly at nonzero height. [Only the odd resonances](drift-two.md) admit two-jump optimizers for $M>1/2$. The curve of optimal efficiency against the cap has a corner at every resonance. The optimizer between corners remains unknown here.
+[The sharp small-rotation efficiency is also a global bound](drift-global.md) for every cap. With $C(M)$ the optimal real-line moment ratio, the entire normalized numerical region satisfies $y^2\le 2C(M)x$, strictly at nonzero height. [Only the odd resonances](drift-two.md) admit two-jump optimizers for $M>1/2$. The curve of optimal efficiency against the cap has a corner at every resonance.
+
+[Three jump sizes are optimal at the even indices](drift-even.md). The first example has cap $(3+2\sqrt2)/8$ and efficiency $(1+\sqrt2)/4$. The optimal jumps are $1/2,1,3/2$. Every even index gives another corner interlaced with the odd ones. At any sufficiently close but different cap at least four jump lengths are necessary. The main scalar inequality for the upper bound is proved in Lean for every admissible real parameter.
+
+[Why three lengths must share a common unit](drift-rank.md). Except at the odd caps, even arbitrarily many jumps with just one independent integer relation stay a positive distance below the best efficiency. The exact optimizer between the known corners remains unknown here.
 
 ### Why four colors and five colors differ
 
@@ -122,6 +126,8 @@ Run **python3 -S -W error -B window_audit.py** for the exact rational projection
 
 Run **python3 -W error -B power_trace.py** for the separate trace and projection checks with NumPy 2.2.5.
 
+Run **python3 -W error -B drift_even.py** for the three-jump tests with NumPy 2.2.5 and mpmath 1.3.0.
+
 Optional symbolic Jacobian checks use SymPy 1.14.0. Run each of `atomic_three.py`, `atomic_fixed.py` and `atomic_robust.py` with Python. Run `python3 atomic_spectral_test.py` with NumPy 2.2.5 for floating-point tests of the spectral theorem. Additional floating-point checks use `python3 -W error drift_local_check.py` with NumPy 2.2.5 and `python3 -W error lewis_check.py` with NumPy 2.2.5 and SciPy 1.15.3. None of the floating-point tests is used as a proof.
 
 ### Lean 4
@@ -133,7 +139,7 @@ lake exe cache get
 bash check-lean.sh
 ```
 
-Each file prints axiom dependencies. The thirty-five files report 239 statements in total. The scope of these checks is limited.
+Each file prints axiom dependencies. The thirty-seven files report 260 statements in total. The scope of these checks is limited.
 
 | File | Machine-checked part | Main steps outside Lean |
 | --- | --- | --- |
@@ -161,6 +167,8 @@ Each file prints axiom dependencies. The thirty-five files report 239 statements
 | [QuarticAtomic.lean](QuarticAtomic.lean) | Finite Gram identity, cube positivity, least squares and the quantitative trace bound under the six balance equations | Basis selection, derivatives, geometric interpretation, uniform criterion and general construction |
 | [Resonance.lean](Resonance.lean) | Finite dual estimate with equality support, two-jump algebra, terminal vertex and label bounds | Measures, all-frequency estimates, irrationality, matrix and circulation arguments |
 | [PowerTrace.lean](PowerTrace.lean) | Scalar reduction, rational inequalities and signed group bound given block estimates | Trace identity, real powers, derivation of the block estimates and geometric consequences |
+| [EvenJump.lean](EvenJump.lean) | The trigonometric inequality in section 3 and exact equality set on the whole half-line | Peak analysis, application to measures, corners, interlacing and isolation |
+| [RankPhase.lean](RankPhase.lean) | Support exclusion, phase inequality for unequal multipliers and single-pattern curvature step | Duality, torus reduction, remaining phase cases and uniform gap |
 | [PowerWindow.lean](PowerWindow.lean) | Simple completion, strict support under block hypotheses, threshold algebra and an exact expanding round trip | Real-power inequalities, second variation, global argument and switching equivalence |
 | [GlobalParabola.lean](GlobalParabola.lean) | Disk deletion, trigonometric loss, endpoint test and scale comparison | Compactness, frequency interpolation, optimality and realization |
 | [TwoJumps.lean](TwoJumps.lean) | Variance, cubic and quintic comparisons, affine mixing and rational margins | Phase constraints, trigonometric bounds, Jensen and corners |

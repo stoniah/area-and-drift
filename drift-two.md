@@ -123,3 +123,5 @@ The quantity $D_{a,b}$ is a maximum modulus of a trigonometric trinomial. [Neuwi
 [TwoJumps.lean](TwoJumps.lean) checks the variance, cubic and fifth-power calculations, a comparison of the cost and gain, the affine bound and the final rational margins. The phase argument, trigonometric inequalities, use of Jensen, reductions to the rational bounds and the perturbation giving corners are by hand. Run **python3 -W error -B drift_two.py** with NumPy 2.2.5 and mpmath 1.3.0. The [test](drift_two.py) evaluates the proposed frequencies directly on 1,908 unequal mass splits, including perturbations of size $10^{-12}$ and odd indices up to 501. No sampling is used to infer a universal bound.
 
 The [rational check](window_audit.py) separately verifies the cosine and $\pi$ bounds for $N=3$ with Taylor remainders by alternating series. Run **python3 -S -W error -B window_audit.py** with the standard library.
+
+The [even resonances](drift-even.md) interlace the odd ones and have exactly three optimal jump sizes. The [rank obstruction](drift-rank.md) forces every optimal three-point support onto a common lattice.
