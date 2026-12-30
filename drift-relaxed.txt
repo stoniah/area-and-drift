@@ -1,0 +1,3 @@
+relaxed cyclic radius ceiling at scale 1e10 9999000189
+kernel first coefficient 38630592 / 38676352
+smoothed first sine lower at scale 1e10 6356743503

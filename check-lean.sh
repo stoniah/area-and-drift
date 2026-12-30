@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+for file in Atomic.lean Area.lean Drift.lean Gap.lean
+do
+  echo "Checking $file"
+  lake env lean "$file"
+done

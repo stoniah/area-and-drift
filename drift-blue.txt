@@ -1,0 +1,3 @@
+main primal checked
+main dual checked, universal [0.6335452519558, 0.6335452522501]
+relaxed witness checked, smoothed sine > 0.63567
