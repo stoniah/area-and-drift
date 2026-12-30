@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")"
-for file in Atomic.lean Area.lean Drift.lean Gap.lean Total.lean SpectrumAC.lean ArcSupport.lean
+for file in Atomic.lean Area.lean Drift.lean Gap.lean Total.lean SpectrumAC.lean ArcSupport.lean Triple.lean UniqueLaw.lean
 do
   echo "Checking $file"
   lake env lean "$file"
