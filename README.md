@@ -19,6 +19,8 @@ Take all coordinate minors of a frame, then measure that list with an $\ell_p$ n
 * [Small powers also fail](small-power.md). At $p=1.02$, averaging the responses of five-planes in eight dimensions can give rank four. Every power $1<p<4/3$ fails in sufficiently high dimension. Three equally weighted planes suffice there and [for every fixed power above four](haar-triple.md).
 * [Positive results in any ambient dimension](rank-window.md) give the rank inequality for three-planes when $6/5\le p\le6$, four-planes when $4/3\le p\le4$ and codimension two when $11/10\le p\le11$. More generally an explicit neighborhood of two works for each fixed plane dimension or codimension. This covers the rank inequality alone.
 
+**The fourth power has a positive property.** [Every two-plane, in any ambient dimension](quartic-kernel.md), admits a linear projection that strictly decreases the area of every other plane. The result also holds in codimension two. A first and third harmonic calculation gives the local curvature bound. Whether this area satisfies the full atomic condition remains open here.
+
 **How can we test the missing range?** [A projection test](collision-lift.md) lets us work in a smaller dimension. If the canonical projection onto even one plane increases the area of another plane, the rank inequality fails in some larger dimension at the same power. The proof uses a regular kernel collision, one extra line and cyclic direct sums. A separate topological argument turns non-strict projection inequalities into strict ones for real analytic areas.
 
 ### What else follows for the atomic condition
@@ -61,6 +63,14 @@ $$
 
 Equality requires $y=0$. Even circulant Laplacians approach this coefficient. At unit numerical radius the leftmost possible horizontal coordinate at height $y$ is $\pi y^2/4+O(y^4)$ near zero in the closure. [The fourth-order coefficient oscillates](drift-oscillation.md). The unique limiting distribution after rescaling has an explicit Bessel density. This analytic result concerns a different extremum from the maximum height $\Gamma$.
 
+[The full fourth-order formula](drift-phase.md) determines the oscillation by a one-variable convex minimization. Set $h=\pi |y|/2$. The set of subsequential limits of $(2x_{\min}(y)-2h^2/\pi)/h^4$ as $h$ goes to zero is exactly
+
+$$
+ \left[\frac1{2\pi},\,\frac{\pi^2+6}{3\pi^3}\right].
+$$
+
+The result accounts for the shift between the sampled integer frequencies and the contact frequencies of the limiting law. The infinite series comes with a truncation bound.
+
 ### Why four colors and five colors differ
 
 [The chord theorem](drift-chord.md) solves the sharp bound when the allowed graph has vector chromatic number $2\le t\le t_*$, where $4<t_*<5$. For a four-color template the answer is $(1+\sqrt2)/4$. At five colors a constraint on the first Fourier coefficient rules out this construction. The optimum above the transition for finite $t$ remains open here.
@@ -91,6 +101,8 @@ For the new rank and Fourier results, run `python3 -S disk_active.py` for the in
 
 With NumPy 2.2.5 and SciPy 1.15.3, run **python3 -W error -B parabola_check.py** and **python3 -W error -B collision_lift.py** for numerical checks of the Bessel solution, signed perturbation and rank construction. The two proofs do not depend on these numerical outputs.
 
+Run **python3 -W error -B edge_phase.py** with NumPy 2.2.5 and SciPy 1.15.3 to evaluate the asymptotic correction. For independent numerical checks of the fourth-power projection curvature run **python3 -W error -B quartic_kernel.py** with NumPy 2.2.5.
+
 Optional symbolic Jacobian checks use SymPy 1.14.0. Run each of `atomic_three.py`, `atomic_fixed.py` and `atomic_robust.py` with Python. Run `python3 atomic_spectral_test.py` with NumPy 2.2.5 for floating-point tests of the spectral theorem. Additional floating-point checks use `python3 -W error drift_local_check.py` with NumPy 2.2.5 and `python3 -W error lewis_check.py` with NumPy 2.2.5 and SciPy 1.15.3. None of the floating-point tests is used as a proof.
 
 ### Lean 4
@@ -102,7 +114,7 @@ lake exe cache get
 bash check-lean.sh
 ```
 
-Each file prints axiom dependencies. The twenty-seven files report 184 statements in total. The scope of these checks is limited.
+Each file prints axiom dependencies. The twenty-nine files report 197 statements in total. The scope of these checks is limited.
 
 | File | Machine-checked part | Main steps outside Lean |
 | --- | --- | --- |
@@ -125,6 +137,8 @@ Each file prints axiom dependencies. The twenty-seven files report 184 statement
 | [DiskContacts.lean](DiskContacts.lean) | Interpolation implication, stability, variance and arc inequalities | Integer verification, duality and realization |
 | [Parabola.lean](Parabola.lean) | Taylor estimates, the inner interval of the loss bound, interpolation algebra and two perturbation steps | Transform pair, supporting measure, outer intervals and limiting argument |
 | [CollisionLift.lean](CollisionLift.lean) | Operator kernel containment, row formula and dimension gap | Local parametrization, topology, fixed point and geometric realization |
+| [EdgePhase.lean](EdgePhase.lean) | Exact scalar maximin over integer offsets, shift and second-order identities, high-frequency square bound | Analytic sampling estimates, construction and convergence |
+| [QuarticKernel.lean](QuarticKernel.lean) | Determinant identity, moment substitution, least squares and curvature inequalities | Harmonics, change of basis and local-to-global argument |
 | [Lewis.lean](Lewis.lean) | Hyperbolic and tight-frame estimates, two-sided comparison under scalar sum hypotheses | Geometric trace conversion, ellipsoid optimization and the uniformity criterion |
 | [ArcSupport.lean](ArcSupport.lean) | Sine estimate, finite weighted sum and scalar bounds | Infinite dual, localization, bounded frequency gaps and uniqueness test |
 | [Drift.lean](Drift.lean) | Finite certificate implication, including shared-threshold rounding | Integer computation, connecting its outputs to the hypotheses, and the full moment region |

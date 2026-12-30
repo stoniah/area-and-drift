@@ -13,7 +13,7 @@ $$
  \ <\ \limsup_{h\downarrow0} E(h)=K,
  \qquad c=1/6-C/8. \tag{1}
 $$
-This is a hand proof. The exact lower limit is open here.
+This is a hand proof. [The full phase formula](drift-phase.md) now gives the exact lower limit and resolves the oscillation at arbitrary sequences of heights.
 
 ## 1. The unique profile at small scales
 
@@ -110,4 +110,4 @@ The subtracted number is strictly positive. Minimization at these same heights p
 
 ## What this leaves open
 
-The law in Section 1 controls the leading term for all near-extremizers of the ratio. At the next order an integer sampling effect survives the limit over network size. The proof does not identify a minimizing sequence of spacings, the full set of possible fourth-order profiles for prescribed spacings, or the boundary away from the origin. No statement about priority follows from this argument.
+The law in Section 1 controls the leading term for all near-extremizers of the ratio. At the next order an integer sampling effect survives the limit over network size. The [phase formula](drift-phase.md) identifies the minimizing spacings and gives the full fourth-order asymptotic. The boundary away from the origin remains open here. No statement about priority follows from this argument.
