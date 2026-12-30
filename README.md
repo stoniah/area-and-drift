@@ -10,10 +10,12 @@ Two independent lines of research with proofs, exact arithmetic checks and parti
 
 ### Do ordinary power norms of the coordinate areas work?
 
-Take all coordinate minors of a frame, then measure that list with an $\ell_p$ norm. [De Rosa and Tione, Remark 6.4](https://arxiv.org/pdf/2011.09922#page=26) raised a rank question for higher dimensions and described numerical evidence for a stronger property in dimension four. We get two distinct obstructions.
+Take all coordinate minors of a frame, then measure that list with an $\ell_p$ norm. [De Rosa and Tione, Remark 6.4](https://arxiv.org/pdf/2011.09922#page=26) raised a rank question for higher dimensions and described numerical evidence for a stronger property in dimension four. Here are the obstructions and the ranges we can prove.
 
 * [Two-planes in four dimensions](plucker.md) always satisfy the rank lower bound, as the authors proved. Their proof also works in larger ambient spaces for two-planes. Yet at $p=12$ two different planes can have the same first variation kernel. A rational inequality already disproves the stronger property suggested by the numerical experiments.
 * [Rank really can drop in higher dimensions](plucker-rank.md). At $p=12$ an average of rank-33 projections in 64 dimensions has rank 32. The construction works for every fixed $p\ge6$ in sufficiently high dimension and codimension. The norm uses exactly the usual coordinate minors.
+* [Every fixed power above four](plucker-haar.md) admits rank loss in sufficiently high dimension. The proof uses a random orthogonal matrix and a fixed point. The range $2<p\le4$ remains open here.
+* [Three planes suffice](power-triple.md) for fixed $p\ge6$ in sufficiently high dimensions. An explicit regime at $p=1024$ has rank 384 instead of 385. This concerns the number of planes needed. The smallest dimension for failure is unknown here.
 
 ### What else follows for the atomic condition
 
@@ -40,9 +42,16 @@ The same constant is sharp for both denominators. Examples include balanced dire
 * [Structure of maximizers](drift-structure.md) restricts every maximizing probability to one semicircle. The density jumps at the origin and is continuous elsewhere. The first proof of these structural properties leaves a possible gap in the support.
 * [Uniqueness and sharp stability](drift-unique.md) show that **all nearly extremal networks approach the same probability law** for their weighted phase differences, after orienting the sign and using a near-maximizing vector. A score deficit $\delta$ bounds the Wasserstein distance by $C\sqrt{\delta}$, with optimal exponent. The proof uses two 128-point arithmetic witnesses and works with disconnected support. Different networks can give the same law.
 * [Networks with allowed vertex types](drift-graph.md) have a limiting numerical region governed by one classical graph parameter, the vector chromatic number. Class sizes are arbitrary. For an odd cycle of $q\ge5$ types, [the smallest optimal network](drift-minimal.md) needs $2q$ vertices with operator norm and just $q+1$ with numerical radius. For three colors the sizes are six and five. The best edge-budget order also holds for numerical radius.
+* [Connected balanced networks](balanced-cycles.md) behave differently. With three colors and equal incoming and outgoing weights at each vertex, the possible sizes start at six for both normalizations. Nine vertices work only for numerical radius. We give all sizes for odd cycle and bipartite templates.
 * [How many edges does this take?](drift-local.md) For the operator norm, the optimal deficit with $E$ available directed edges has order $1/(E+1)$. A network reaching the best dimension rate must be dense. The proof recovers the step law at individual vertices in weighted mean and shows that vertex phases approach the uniform distribution.
 * [Why eigenvalues can miss the effect](drift-mixing.md) shows that the whole limiting region survives even if a doubly stochastic transition matrix becomes exactly uniform after finitely many steps. All its nontrivial eigenvalues are then zero. Normalization of the Laplacian is essential. [A polynomial estimate](drift-filter.md) improves the dependence on the number of steps and identifies the best order within a scalar approximation problem.
 * [The interval certificate](drift-checks.md) and [independent arithmetic implementation](drift-audit2.md) explain the computer-assisted enclosure and the comparison with rate-normalized generator spectra.
+
+### Why four colors and five colors differ
+
+[The chord theorem](drift-chord.md) solves the sharp bound when the allowed graph has vector chromatic number $2\le t\le t_*$, where $4<t_*<5$. For a four-color template the answer is $(1+\sqrt2)/4$. At five colors a constraint on the first Fourier coefficient rules out this construction. The optimum above the transition for finite $t$ remains open here.
+
+The auxiliary problem asks how far a random point on a circle can move on average, measured by chord length, when a fixed share stays put and all cosine averages are nonnegative. It has a unique reflection-symmetric optimizer for each required share in $(0,1/2]$. As this share changes, the optimal value has a dense set of corners accounting for its entire curvature. A second parameter, the width of the gap around the starting point, determines whether finitely many angles suffice. [At the transition this width parameter is irrational](drift-crossing.md), so the unique maximizing law has infinitely many atoms. Whether any finite graph has exactly the transition value $t_*$ is a separate question.
 
 ## Reproduction
 
@@ -52,9 +61,11 @@ Run from the repository root with Python 3.11. The following needs only the stan
 python3 -S verify.py
 ```
 
-This checks the three-plane and four-plane configurations and derivative minors using exact fractions. It verifies the rational projection violation and the three finite rank-drop bounds for coordinate power norms. It checks finite mixing powers and median weights in exact rational examples. It verifies the small uniqueness witnesses by direct sums. It also checks the high-precision Fourier witnesses with a fixed-point FFT and repeats those checks with a chirp transform using exact decimal polynomial multiplication. The last step is the most memory intensive. For just the small uniqueness inputs run `python3 -S drift_mini.py`. For the first geometric example run `python3 -S atomic_check.py`.
+This checks the three-plane and four-plane configurations and derivative minors using exact fractions. It verifies the rational projection violation and the three finite rank-drop bounds for coordinate power norms. It checks the projected derivative at 27 finite examples and the three-plane power construction's endpoint inequalities and block formulas. It checks finite mixing powers and median weights in exact rational examples. It verifies the small uniqueness witnesses by direct sums. It also checks the high-precision Fourier witnesses with a fixed-point FFT and repeats those checks with a chirp transform using exact decimal polynomial multiplication. The last step is the most memory intensive. For just the small uniqueness inputs run `python3 -S drift_mini.py`. For the first geometric example run `python3 -S atomic_check.py`.
 
 For the coordinate power certificates alone run `python3 -S plucker.py --exact`. With NumPy 2.2.5 installed, run `python3 plucker.py` for independent derivative checks and `python3 drift_graph.py` for finite network constructions and numerical tests.
+
+For the new numerical diagnostics run each of `balanced_cycles.py` (NumPy 2.2.5), `chord_test.py` and `chord_curvature.py` (NumPy 2.2.5 and SciPy 1.15.3), and `crossing_test.py` (mpmath 1.3.0) with `python3 -W error -B`. These test finite examples, linear programs, a slowly converging curvature series and conjugation identities.
 
 Optional symbolic Jacobian checks use SymPy 1.14.0. Run each of `atomic_three.py`, `atomic_fixed.py` and `atomic_robust.py` with Python. Run `python3 atomic_spectral_test.py` with NumPy 2.2.5 for floating-point tests of the spectral theorem. Additional floating-point checks use `python3 -W error drift_local_check.py` with NumPy 2.2.5 and `python3 -W error lewis_check.py` with NumPy 2.2.5 and SciPy 1.15.3. None of the floating-point tests is used as a proof.
 
@@ -67,7 +78,7 @@ lake exe cache get
 bash check-lean.sh
 ```
 
-Each file prints axiom dependencies. The fifteen files report 115 statements in total. The scope of these checks is limited.
+Each file prints axiom dependencies. The twenty files report 141 statements in total. The scope of these checks is limited.
 
 | File | Machine-checked part | Main steps outside Lean |
 | --- | --- | --- |
@@ -78,6 +89,11 @@ Each file prints axiom dependencies. The fifteen files report 115 statements in 
 | [SpectrumAC.lean](SpectrumAC.lean) | Scalar moment bounds and endpoint identity | Trace estimate, compactness and ambient second variation |
 | [Plucker.lean](Plucker.lean) | Stretch inequality and root, kernel equations, graph average, rank estimates and three finite integer certificates | Differential identities, group average, minor bounds, probability and asymptotics |
 | [GraphRegion.lean](GraphRegion.lean) | Vector coloring inequality, mode bounds, finite variance and scalar tests for split cycles | Graph duality, Fourier realization, optimal sizes and matrix reductions |
+| [HaarRank.lean](HaarRank.lean) | Matrix identities, cancellation and radius estimate | Random minor estimates, geometric derivative and fixed point |
+| [PowerTriple.lean](PowerTriple.lean) | Determinant, finite bounds and scalar existence given continuity and bounds | Walsh symmetries, minor estimates and direct sums |
+| [BalancedCycles.lean](BalancedCycles.lean) | Sign law and two scalar block estimates | Equality cases and Fourier decomposition |
+| [Chord.lean](Chord.lean) | Sine comparison, finite convolution, disk inequalities and slope identities | Limiting measures, completeness of exponentials and curvature analysis |
+| [Crossing.lean](Crossing.lean) | Sine identity, tail and scalar bounds, contradiction | Cyclotomic conjugation, recurrence and product estimates |
 | [Lewis.lean](Lewis.lean) | Hyperbolic and tight-frame estimates, two-sided comparison under scalar sum hypotheses | Geometric trace conversion, ellipsoid optimization and the uniformity criterion |
 | [ArcSupport.lean](ArcSupport.lean) | Sine estimate, finite weighted sum and scalar bounds | Infinite dual, localization, bounded frequency gaps and uniqueness test |
 | [Drift.lean](Drift.lean) | Finite certificate implication, including shared-threshold rounding | Integer computation, connecting its outputs to the hypotheses, and the full moment region |

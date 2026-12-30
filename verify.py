@@ -15,6 +15,8 @@ def run(name, expected=None, args=()):
 if __name__ == "__main__":
     run("atomic_check.py")
     run("plucker.py", args=("--exact",))
+    run("haar_identity.py")
+    run("power_triple.py")
     run("atomic_jets.py")
     run("atomic_triple_check.py")
     run("drift_mini.py")
