@@ -14,8 +14,10 @@ Take all coordinate minors of a frame, then measure that list with an $\ell_p$ n
 
 * [Two-planes in four dimensions](plucker.md) always satisfy the rank lower bound, as the authors proved. Their proof also works in larger ambient spaces for two-planes. Yet at $p=12$ two different planes can have the same first variation kernel. A rational inequality already disproves the stronger property suggested by the numerical experiments.
 * [Rank really can drop in higher dimensions](plucker-rank.md). At $p=12$ an average of rank-33 projections in 64 dimensions has rank 32. The construction works for every fixed $p\ge6$ in sufficiently high dimension and codimension. The norm uses exactly the usual coordinate minors.
-* [Every fixed power above four](plucker-haar.md) admits rank loss in sufficiently high dimension. The proof uses a random orthogonal matrix and a fixed point. The range $2<p\le4$ remains open here.
+* [Every fixed power above four](plucker-haar.md) admits rank loss in sufficiently high dimension. The proof uses a random orthogonal matrix and a fixed point. Whether rank can drop anywhere in $[4/3,4]$ across all dimensions remains open here.
 * [Three planes suffice](power-triple.md) for fixed $p\ge6$ in sufficiently high dimensions. An explicit regime at $p=1024$ has rank 384 instead of 385. This concerns the number of planes needed. The smallest dimension for failure is unknown here.
+* [Small powers also fail](small-power.md). At $p=1.02$, averaging the responses of five-planes in eight dimensions can give rank four. Every power $1<p<4/3$ fails in sufficiently high dimension. Three equally weighted planes suffice there and [for every fixed power above four](haar-triple.md).
+* [Positive results in any ambient dimension](rank-window.md) give the rank inequality for three-planes when $6/5\le p\le6$, four-planes when $4/3\le p\le4$ and codimension two when $11/10\le p\le11$. More generally an explicit neighborhood of two works for each fixed plane dimension or codimension. This covers the rank inequality alone.
 
 ### What else follows for the atomic condition
 
@@ -53,6 +55,12 @@ The same constant is sharp for both denominators. Examples include balanced dire
 
 The auxiliary problem asks how far a random point on a circle can move on average, measured by chord length, when a fixed share stays put and all cosine averages are nonnegative. It has a unique reflection-symmetric optimizer for each required share in $(0,1/2]$. As this share changes, the optimal value has a dense set of corners accounting for its entire curvature. A second parameter, the width of the gap around the starting point, determines whether finitely many angles suffice. [At the transition this width parameter is irrational](drift-crossing.md), so the unique maximizing law has infinitely many atoms. Whether any finite graph has exactly the transition value $t_*$ is a separate question.
 
+### What can we prove beyond the transition?
+
+[Four forced Fourier modes](drift-contacts.md) give the **whole right boundary** for vector chromatic number at least five. At every attainable height the rightmost numerical value in the closure lies on the unit circle. Every optimizer shares the same four complex moments of orders 1, 2, 4 and 6. Near-optimal networks satisfy quantitative versions. The proof combines a family of dual inequalities with an integer certificate, filtering the higher harmonics of finite test measures.
+
+[The support theorem](drift-finite-gap.md) gives another restriction. At any finite graph parameter, nonzero steps in a maximizing law stay strictly inside the upper semicircle with gaps at both ends. At least another fraction $1/t$ of the probability besides the required atom must lie on a set of zero length. These results leave the full maximizing law and finite attainment beyond the transition open.
+
 ## Reproduction
 
 Run from the repository root with Python 3.11. The following needs only the standard library. The included integer sequences are synthetic mathematical proof certificates. No observations or external data are used.
@@ -61,11 +69,13 @@ Run from the repository root with Python 3.11. The following needs only the stan
 python3 -S verify.py
 ```
 
-This checks the three-plane and four-plane configurations and derivative minors using exact fractions. It verifies the rational projection violation and the three finite rank-drop bounds for coordinate power norms. It checks the projected derivative at 27 finite examples and the three-plane power construction's endpoint inequalities and block formulas. It checks finite mixing powers and median weights in exact rational examples. It verifies the small uniqueness witnesses by direct sums. It also checks the high-precision Fourier witnesses with a fixed-point FFT and repeats those checks with a chirp transform using exact decimal polynomial multiplication. The last step is the most memory intensive. For just the small uniqueness inputs run `python3 -S drift_mini.py`. For the first geometric example run `python3 -S atomic_check.py`.
+This checks the three-plane and four-plane configurations and derivative minors using exact fractions. It verifies the rational projection violation and the three finite rank-drop bounds for coordinate power norms. It checks the projected derivative at 27 finite examples and the three-plane power construction's endpoint inequalities and block formulas. It checks the small-power inequalities, complementary derivatives, projection sums and all 32 strict endpoint comparisons in the four-mode proof. It checks finite mixing powers and median weights in exact rational examples. It verifies the small uniqueness witnesses by direct sums. It also checks the high-precision Fourier witnesses with a fixed-point FFT and repeats those checks with a chirp transform using exact decimal polynomial multiplication. The last step is the most memory intensive. For just the small uniqueness inputs run `python3 -S drift_mini.py`. For the first geometric example run `python3 -S atomic_check.py`.
 
 For the coordinate power certificates alone run `python3 -S plucker.py --exact`. With NumPy 2.2.5 installed, run `python3 plucker.py` for independent derivative checks and `python3 drift_graph.py` for finite network constructions and numerical tests.
 
 For the new numerical diagnostics run each of `balanced_cycles.py` (NumPy 2.2.5), `chord_test.py` and `chord_curvature.py` (NumPy 2.2.5 and SciPy 1.15.3), and `crossing_test.py` (mpmath 1.3.0) with `python3 -W error -B`. These test finite examples, linear programs, a slowly converging curvature series and conjugation identities.
+
+For the new rank and Fourier results, run `python3 -S disk_active.py` for the integer proof alone, `python3 -S small_power.py` for an added direct floating-point derivative test, and `python3 rank_window.py` and `python3 disk_audit.py` with NumPy 2.2.5 for numerical checks of the rank estimates and a separate frequency scan.
 
 Optional symbolic Jacobian checks use SymPy 1.14.0. Run each of `atomic_three.py`, `atomic_fixed.py` and `atomic_robust.py` with Python. Run `python3 atomic_spectral_test.py` with NumPy 2.2.5 for floating-point tests of the spectral theorem. Additional floating-point checks use `python3 -W error drift_local_check.py` with NumPy 2.2.5 and `python3 -W error lewis_check.py` with NumPy 2.2.5 and SciPy 1.15.3. None of the floating-point tests is used as a proof.
 
@@ -78,7 +88,7 @@ lake exe cache get
 bash check-lean.sh
 ```
 
-Each file prints axiom dependencies. The twenty files report 141 statements in total. The scope of these checks is limited.
+Each file prints axiom dependencies. The twenty-five files report 168 statements in total. The scope of these checks is limited.
 
 | File | Machine-checked part | Main steps outside Lean |
 | --- | --- | --- |
@@ -94,6 +104,11 @@ Each file prints axiom dependencies. The twenty files report 141 statements in t
 | [BalancedCycles.lean](BalancedCycles.lean) | Sign law and two scalar block estimates | Equality cases and Fourier decomposition |
 | [Chord.lean](Chord.lean) | Sine comparison, finite convolution, disk inequalities and slope identities | Limiting measures, completeness of exponentials and curvature analysis |
 | [Crossing.lean](Crossing.lean) | Sine identity, tail and scalar bounds, contradiction | Cyclotomic conjugation, recurrence and product estimates |
+| [SmallPower.lean](SmallPower.lean) | Trace and gain inequalities, explicit examples and scalar existence | Matrix averaging, minor estimates and asymptotic argument |
+| [HaarTriple.lean](HaarTriple.lean) | Noncommutative block expansion, cancellation and scalar norm estimate | Orthogonal moments, gradients, fixed point and rank |
+| [RankWindow.lean](RankWindow.lean) | Hyperbolic inequality, finite pairing estimate and explicit thresholds | Exterior contraction, Lewis position, trace tests and complex interpolation |
+| [FiniteGap.lean](FiniteGap.lean) | Frequency coefficient, support inequality and asymmetry | Measure duality, translations and singular mass |
+| [DiskContacts.lean](DiskContacts.lean) | Interpolation implication, stability, variance and arc inequalities | Integer verification, duality and realization |
 | [Lewis.lean](Lewis.lean) | Hyperbolic and tight-frame estimates, two-sided comparison under scalar sum hypotheses | Geometric trace conversion, ellipsoid optimization and the uniformity criterion |
 | [ArcSupport.lean](ArcSupport.lean) | Sine estimate, finite weighted sum and scalar bounds | Infinite dual, localization, bounded frequency gaps and uniqueness test |
 | [Drift.lean](Drift.lean) | Finite certificate implication, including shared-threshold rounding | Integer computation, connecting its outputs to the hypotheses, and the full moment region |
@@ -110,6 +125,7 @@ The decimal interval is a computer-assisted hand proof. The Lean results do not 
 For the optional search, in an isolated environment use NumPy 2.2.5 and SciPy 1.15.3. The regenerated proposals can vary across platforms. The integer checkers evaluate them independently.
 
 ```sh
+python3 disk_generate.py new-witness.txt
 python3 drift_mini.py --generate mini-new.txt
 python3 drift_relax.py relax-new.txt
 python3 -S drift_second.py relax-new.txt
