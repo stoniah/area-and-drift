@@ -17,6 +17,8 @@ if __name__ == "__main__":
     run("atomic_jets.py")
     run("atomic_triple_check.py")
     run("drift_mini.py")
+    run("drift_mixing.py")
+    run("drift_filter.py")
     run("drift_verify.py", "drift-verified.txt")
     run("drift_second.py", "drift-relaxed.txt")
     run("drift_bluestein.py", "drift-blue.txt")
