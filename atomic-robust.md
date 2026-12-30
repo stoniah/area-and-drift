@@ -1,0 +1,15 @@
+# Does the rank failure disappear under perturbations?
+
+**Stability result.** Four equally weighted planes still give rank one for every sufficiently small $C^1$ perturbation of a second, less symmetric integrand in dimension four. The four planes may move. This gives an open set of failures in codimension two. Compare [Remark 10.9(e)](https://arxiv.org/pdf/2607.22782v1#page=45) on experiments in higher codimension.
+
+Use the [same notation](atomic.md). Replace $C$ by $\operatorname{diag}(1,1/2,-1/3)$ and the coefficient $1/8$ by $1/9$. Put $x=4s$, $y=-3C^{-1}s$. Again $x\cdot y=0$, since the three reciprocals sum to zero. Now $p=s$, $q=(2/3)Cs$, $Q=6$, $x_i p_i=4$, $y_i q_i=-2$. The sign argument gives the same mean $\operatorname{diag}(2,0,0,0)$.
+
+In the chart $x=(4,r,w)$, $y=(-(ru+wv)/4,u,v)$ simplicity holds identically. For a test with lower block $H$, its derivation sends $x$ to $Hx$ and $y$ to $(\operatorname{tr}H-H^\top)y$. Thus the lower block of the normalized matrix is
+$$
+ N=(px^\top-yq^\top+(q\cdot y)I)/Q.
+$$
+Write the full average in blocks $(a,B;D,E)$ with $a$ scalar. Near the example $a\ne0$, so rank one is equivalent to vanishing of the Schur complement $E-D B/a$. At the central example the off-diagonal blocks vanish, so the derivative of this map coincides with the derivative of the average of $N$.
+
+[Exact SymPy code](atomic_robust.py) orders the planes lexicographically by $(b,c)$ with minus before plus and flattens the output by rows. For the first nine of the sixteen plane parameters, the determinant of the resulting derivative is $-325/470184984576$. The first example in [the rank proof](atomic.md) had rank seven for this derivative. [A second checker](atomic_jets.py) obtains the same determinant from rational interpolation of squared frame areas and Gaussian elimination. For each rank-one ambient elementary matrix, the deformed wedge is affine in the shear amount because the two shear contributions are parallel. With the chart coordinates fixed except for one, the wedge is also affine in that coordinate. The squared area is therefore separately quadratic in each variable, and symmetric differences at $\pm1$ give exact derivatives. The second checker uses neither the closed formula for $N$ nor a differentiation library.
+
+Freeze the other seven variables. By the inverse function theorem the unperturbed Schur complement has a continuous local inverse on a closed ball of small positive radius around zero. On the compact preimage, first variation changes uniformly little when the integrand changes little in $C^1$, because its values stay bounded away from zero and $a$ stays nonzero. Composing the perturbed map with the unperturbed inverse gives a continuous map $g$ on the ball with $\sup|g(z)-z|$ smaller than its radius. Brouwer applied to $z\mapsto z-g(z)$ produces a zero of $g$. This argument does not require second derivatives of the perturbed integrand. It asserts stability of rank failure, without asserting preservation of strict polyconvexity under arbitrary perturbations.

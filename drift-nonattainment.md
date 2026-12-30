@@ -98,4 +98,4 @@ $$
 $$
 Indeed $\int R\,d\nu+\sum a_ke_k=\Gamma-y(\nu)$, and each squared difference is bounded by $2e_k$ on active coordinates. This is a joint support and moment estimate.
 
-The optimizer's density, uniqueness, the active frequencies and the leading constant in the dimension gap remain to be determined. The analytic argument is independent of the large grid certificate. Priority is unverified.
+See [further restrictions](drift-structure.md). The full density, unconditional uniqueness, the exact active frequencies and the leading constant in the dimension gap remain to be determined. The analytic argument is independent of the large grid certificate. Priority is unverified.

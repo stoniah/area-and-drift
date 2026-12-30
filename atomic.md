@@ -1,6 +1,6 @@
 # A rank-one average for a strictly polyconvex area in four dimensions
 
-**Claim.** For every $k\ge2$ in dimension $k+2$, a norm from an inner product on the full exterior power can induce a strictly polyconvex integrand violating the rank inequality in the atomic condition. Four planes with equal weights suffice. This gives a negative answer to Question 11.8 as posed in [Jakimiuk, Kolasiński and Leśniak, *Geometry of the Atomic Condition*, v1](https://arxiv.org/abs/2607.22782v1). It does not settle their Question 11.4 on totally convex norms.
+**Claim.** For every $k\ge2$ in dimension $k+2$, a norm from an inner product on the full exterior power can induce a strictly polyconvex integrand violating the rank inequality in the atomic condition. Four planes with equal weights suffice. This gives a negative answer to Question 11.8 as posed in [Jakimiuk, Kolasiński and Leśniak, *Geometry of the Atomic Condition*, v1](https://arxiv.org/abs/2607.22782v1). [A separate example](atomic-total.md) addresses their Question 11.4 on totally convex norms.
 
 **Why it matters.** A plane has a two-dimensional first variation response in this example. Averaging four different responses leaves just one direction. Strict convexity of the norm used to measure area cannot rule out this collapse. The cited paper gives examples in codimension at least three, and describes numerical difficulties in codimension two in Remark 10.9(e). Here the norm is explicitly positive definite, with no limiting process.
 
@@ -8,7 +8,7 @@ This is a research note with a hand proof and separate exact coordinate checks. 
 
 ## 1. Which matrix is being averaged?
 
-Use the Frobenius pairing $A:L=\operatorname{tr}(A^\top L)$. If $t$ is a nonzero simple $k$-vector spanning $T$, and $\phi(t)=\sqrt{G(t,t)}$ for an inner product $G$, put $F(T)=\phi(t)/|t|$ where $|t|$ denotes Euclidean volume. This is a smooth positive integrand, independent of orientation. It is strictly polyconvex in the sense of [Definition 8.2](https://arxiv.org/pdf/2607.22782v1#page=30) since the unit ball of $\phi$ is strictly convex. Smooth extension to a neighborhood of the Grassmannian is available directly by composing with a smooth tubular retraction.
+Use the Frobenius pairing $A:L=\operatorname{tr}(A^\top L)$. If $t$ is a nonzero simple $k$-vector spanning $T$, and $\phi(t)=\sqrt{G(t,t)}$ for an inner product $G$, put $F(T)=\phi(t)/|t|$ where $|t|$ denotes Euclidean volume. This is a smooth positive integrand, independent of orientation. It is strictly polyconvex in the sense of [Definition 8.2](https://arxiv.org/pdf/2607.22782v1#page=30) since the unit ball of $\phi$ is strictly convex. For the extension of Definition 3.3, extend the plane values smoothly and evenly on the ambient matrix sphere after the radial identification of the Grassmannian with its image. The positive and negative copies are disjoint, so tubular neighborhoods and a cutoff suffice. Choose the radial normalization to recover the original plane values and extend by $k$-homogeneity, as in JKL Remark 3.4.
 
 Let $K_L$ denote the derivation applying $L$ to one wedge factor at a time and summing. The matrix in [Definitions 3.6 and 4.3](https://arxiv.org/pdf/2607.22782v1#page=10) satisfies
 $$
@@ -63,7 +63,7 @@ Off-block entries of $L$ change the number of $U$ factors or give zero. The $U$ 
 
 ## 4. Limits and checks
 
-This norm fails the total convexity hypothesis in Definition 8.24. At $t=e_{01}$ its unique supporting covector is proportional to $e^{01}+e^{23}$, which is not simple. See the [projection criterion](area.md) for the distinction between contraction on simple vectors and on the whole exterior space. The example rules out strict convexity alone as a sufficient criterion for the exposed condition in Question 11.6 by the implication EC implies AC in Theorem 4.18. It does not classify the norms satisfying EC.
+This norm fails the total convexity hypothesis in Definition 8.24. At $t=e_{01}$ its unique supporting covector is proportional to $e^{01}+e^{23}$, which is not simple. See the [projection criterion](area.md) for the distinction between contraction on simple vectors and on the whole exterior space. The example rules out strict convexity alone as a sufficient criterion for the exposed condition in Question 11.6 by the implication EC implies AC in Theorem 4.18. [The spectral theorem](atomic-spectrum.md) gives a classification for positive quadratic two-areas.
 
 * [Atomic.lean](Atomic.lean) checks definiteness, the wedge coordinates, the energy and the average normalized bilinear expression for an arbitrary real four-by-four test matrix. The last identity uses all sixteen entries without the symmetry shortcut.
 * [atomic_check.py](atomic_check.py) tests the wedge directly, computes all sixteen derivatives for each plane by elementary matrices, checks idempotence and trace, and checks the mean with exact rational arithmetic.
