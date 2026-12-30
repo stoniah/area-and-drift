@@ -4,6 +4,8 @@
 
 This is a counterexample to the numerical suggestion in [De Rosa and Tione, Remark 6.4](https://arxiv.org/pdf/2011.09922#page=26). Their **proved** Theorem 6.1 remains correct. It excludes rank below two. We explain why the same proof works in any ambient dimension for two-planes. See also [Jakimiuk, Kolasiński and Leśniak (JKL), Remark 10.9(d)](https://arxiv.org/pdf/2607.22782v1#page=46). In larger dimension we get failure for **every fixed $p>4$**, once the dimension and codimension are large enough. This is a different area from [Lewis position](lewis.md). The arguments here are hand proofs with selected algebra checked in Lean. Priority is unresolved.
 
+**Update.** The [exact four-dimensional projection window](power-window.md) strengthens the failures below. Every fixed $p>4$ already violates the atomic condition in four dimensions. The higher-dimensional rank-loss results address a stronger failure.
+
 ## 1. The test and what it proves
 
 For a full-rank real $n$ by $k$ frame $X$, put

@@ -12,6 +12,8 @@ Two independent lines of research with proofs, exact arithmetic checks and parti
 
 Take all coordinate minors of a frame, then measure that list with an $\ell_p$ norm. [De Rosa and Tione, Remark 6.4](https://arxiv.org/pdf/2011.09922#page=26) raised a rank question for higher dimensions and described numerical evidence for a stronger property in dimension four. Here are the obstructions and the ranges we can prove.
 
+**An exact answer for projection in four dimensions.** The [projection theorem](power-window.md) gives the full range of powers for which every two-plane admits an area-decreasing projection on parallelograms. It is $p_0\le p\le4$, where $2^{1-p_0/2}=2p_0-1$ and $p_0$ is about 1.16728. Outside that interval even the atomic condition fails. At power six, alternating two projections with rational coefficients increases area on each round trip. Inside the interval, the projection property alone leaves the full atomic condition open at some powers.
+
 * [Two-planes in four dimensions](plucker.md) always satisfy the rank lower bound, as the authors proved. Their proof also works in larger ambient spaces for two-planes. Yet at $p=12$ two different planes can have the same first variation kernel. A rational inequality already disproves the stronger property suggested by the numerical experiments.
 * [Rank really can drop in higher dimensions](plucker-rank.md). At $p=12$ an average of rank-33 projections in 64 dimensions has rank 32. The construction works for every fixed $p\ge6$ in sufficiently high dimension and codimension. The norm uses exactly the usual coordinate minors.
 * [Every fixed power above four](plucker-haar.md) admits rank loss in sufficiently high dimension. The proof uses a random orthogonal matrix and a fixed point. Whether rank can drop anywhere in $[4/3,4]$ across all dimensions remains open here.
@@ -25,6 +27,7 @@ Take all coordinate minors of a frame, then measure that list with an $\ell_p$ n
 
 ### What else follows for the atomic condition
 
+* [Can the projections come from one area?](atomic-switching.md) For a continuous assignment of projections, a spectral test on finite products determines whether any common norm contracts their exterior actions. Every such norm induces the same area up to scale. Including partial shrinkages gives the non-strict scalar trace test.
 * [The exact classification](atomic-spectrum.md) reduces a test over all distributions of planes to an eigenvalue inequality on every four-dimensional subspace. For positive quadratic two-areas, the atomic, exposed and scalar atomic conditions coincide. The **strict** spectral inequality characterizes both uniform scalar positivity and the quadratic exposed condition. This addresses a subclass of Questions 11.2 and 11.6.
 * [A smooth example with flat faces](atomic-total.md) gives a negative answer to Question 11.4 **as written** in v1. A totally convex norm can have the same supporting functional along a family of planes. The stronger question adding strict convexity remains open here in general.
 * [Strictly decreasing projections](strict-support.md) characterize when **some** strictly convex, totally convex extension exists. This separates the area of actual parallelograms and higher-dimensional parallelotopes from the choice of a norm on arbitrary exterior vectors.
@@ -75,6 +78,8 @@ The result accounts for the shift between the sampled integer frequencies and th
 
 [Two jump sizes suffice at infinitely many caps](drift-resonance.md). The leading dissipation coefficient at small rotation has an explicit efficiency envelope. Equality occurs at a discrete sequence labeled by odd integers $N\ge3$, with strict gaps in between. At each such cap there are infinitely many exact exposed points of the numerical region. An oriented $N$-cycle realizes them with numerical radius one and uses the fewest possible vertices. No finite operator contraction realizes any of these points. The cycle has constant diagonal, so the construction need not be a Markov Laplacian.
 
+[The sharp small-rotation efficiency is also a global bound](drift-global.md) for every cap. With $C(M)$ the optimal real-line moment ratio, the entire normalized numerical region satisfies $y^2\le 2C(M)x$, strictly at nonzero height. [Only the odd resonances](drift-two.md) admit two-jump optimizers for $M>1/2$. The curve of optimal efficiency against the cap has a corner at every resonance. The optimizer between corners remains unknown here.
+
 ### Why four colors and five colors differ
 
 [The chord theorem](drift-chord.md) solves the sharp bound when the allowed graph has vector chromatic number $2\le t\le t_*$, where $4<t_*<5$. For a four-color template the answer is $(1+\sqrt2)/4$. At five colors a constraint on the first Fourier coefficient rules out this construction. The optimum above the transition for finite $t$ remains open here.
@@ -109,6 +114,8 @@ Run **python3 -W error -B edge_phase.py** with NumPy 2.2.5 and SciPy 1.15.3 to e
 
 Run **python3 -W error -B quartic_atomic.py** and **python3 -W error -B drift_resonance.py** with NumPy 2.2.5 and SciPy 1.15.3 for the Gram trace identity, direct fourth-power derivatives, oriented cycles and sampled Fourier envelopes.
 
+Run **python3 -S -W error -B window_audit.py** for the exact rational projection and third-resonance angle checks. The numerical diagnostics **python3 -W error -B power_window.py** and **python3 -W error -B drift_two.py** use NumPy 2.2.5 and mpmath 1.3.0.
+
 Optional symbolic Jacobian checks use SymPy 1.14.0. Run each of `atomic_three.py`, `atomic_fixed.py` and `atomic_robust.py` with Python. Run `python3 atomic_spectral_test.py` with NumPy 2.2.5 for floating-point tests of the spectral theorem. Additional floating-point checks use `python3 -W error drift_local_check.py` with NumPy 2.2.5 and `python3 -W error lewis_check.py` with NumPy 2.2.5 and SciPy 1.15.3. None of the floating-point tests is used as a proof.
 
 ### Lean 4
@@ -120,7 +127,7 @@ lake exe cache get
 bash check-lean.sh
 ```
 
-Each file prints axiom dependencies. The thirty-one files report 211 statements in total. The scope of these checks is limited.
+Each file prints axiom dependencies. The thirty-four files report 231 statements in total. The scope of these checks is limited.
 
 | File | Machine-checked part | Main steps outside Lean |
 | --- | --- | --- |
@@ -147,6 +154,9 @@ Each file prints axiom dependencies. The thirty-one files report 211 statements 
 | [QuarticKernel.lean](QuarticKernel.lean) | Determinant identity, moment substitution, least squares and curvature inequalities | Harmonics, change of basis and local-to-global argument |
 | [QuarticAtomic.lean](QuarticAtomic.lean) | Finite Gram identity, cube positivity, least squares and the quantitative trace bound under the six balance equations | Basis selection, derivatives, geometric interpretation, uniform criterion and general construction |
 | [Resonance.lean](Resonance.lean) | Finite dual estimate with equality support, two-jump algebra, terminal vertex and label bounds | Measures, all-frequency estimates, irrationality, matrix and circulation arguments |
+| [PowerWindow.lean](PowerWindow.lean) | Simple completion, strict support under block hypotheses, threshold algebra and an exact expanding round trip | Real-power inequalities, second variation, global argument and switching equivalence |
+| [GlobalParabola.lean](GlobalParabola.lean) | Disk deletion, trigonometric loss, endpoint test and scale comparison | Compactness, frequency interpolation, optimality and realization |
+| [TwoJumps.lean](TwoJumps.lean) | Variance, cubic and quintic comparisons, affine mixing and rational margins | Phase constraints, trigonometric bounds, Jensen and corners |
 | [Lewis.lean](Lewis.lean) | Hyperbolic and tight-frame estimates, two-sided comparison under scalar sum hypotheses | Geometric trace conversion, ellipsoid optimization and the uniformity criterion |
 | [ArcSupport.lean](ArcSupport.lean) | Sine estimate, finite weighted sum and scalar bounds | Infinite dual, localization, bounded frequency gaps and uniqueness test |
 | [Drift.lean](Drift.lean) | Finite certificate implication, including shared-threshold rounding | Integer computation, connecting its outputs to the hypotheses, and the full moment region |
