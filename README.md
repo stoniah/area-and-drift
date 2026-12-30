@@ -19,7 +19,7 @@ Take all coordinate minors of a frame, then measure that list with an $\ell_p$ n
 * [Small powers also fail](small-power.md). At $p=1.02$, averaging the responses of five-planes in eight dimensions can give rank four. Every power $1<p<4/3$ fails in sufficiently high dimension. Three equally weighted planes suffice there and [for every fixed power above four](haar-triple.md).
 * [Positive results in any ambient dimension](rank-window.md) give the rank inequality for three-planes when $6/5\le p\le6$, four-planes when $4/3\le p\le4$ and codimension two when $11/10\le p\le11$. More generally an explicit neighborhood of two works for each fixed plane dimension or codimension. This covers the rank inequality alone.
 
-**The fourth power has a positive property.** [Every two-plane, in any ambient dimension](quartic-kernel.md), admits a linear projection that strictly decreases the area of every other plane. The result also holds in codimension two. A first and third harmonic calculation gives the local curvature bound. Whether this area satisfies the full atomic condition remains open here.
+**The fourth power satisfies the scalar atomic condition on two-planes.** The [Gram matrix proof](quartic-atomic.md) works in any ambient dimension. It also covers codimension two for ordinary coordinate minors and gives a new class of areas in arbitrary dimension via a convex minimization. A quantitative estimate separates distinct planes. The loss of quadratic separation for some measurements has an exact spanning criterion. A [different proof using harmonics](quartic-kernel.md) establishes the strict area projection property alone.
 
 **How can we test the missing range?** [A projection test](collision-lift.md) lets us work in a smaller dimension. If the canonical projection onto even one plane increases the area of another plane, the rank inequality fails in some larger dimension at the same power. The proof uses a regular kernel collision, one extra line and cyclic direct sums. A separate topological argument turns non-strict projection inequalities into strict ones for real analytic areas.
 
@@ -71,6 +71,10 @@ $$
 
 The result accounts for the shift between the sampled integer frequencies and the contact frequencies of the limiting law. The infinite series comes with a truncation bound.
 
+### What if each diagonal entry is capped?
+
+[Two jump sizes suffice at infinitely many caps](drift-resonance.md). The leading dissipation coefficient at small rotation has an explicit efficiency envelope. Equality occurs at a discrete sequence labeled by odd integers $N\ge3$, with strict gaps in between. At each such cap there are infinitely many exact exposed points of the numerical region. An oriented $N$-cycle realizes them with numerical radius one and uses the fewest possible vertices. No finite operator contraction realizes any of these points. The cycle has constant diagonal, so the construction need not be a Markov Laplacian.
+
 ### Why four colors and five colors differ
 
 [The chord theorem](drift-chord.md) solves the sharp bound when the allowed graph has vector chromatic number $2\le t\le t_*$, where $4<t_*<5$. For a four-color template the answer is $(1+\sqrt2)/4$. At five colors a constraint on the first Fourier coefficient rules out this construction. The optimum above the transition for finite $t$ remains open here.
@@ -103,6 +107,8 @@ With NumPy 2.2.5 and SciPy 1.15.3, run **python3 -W error -B parabola_check.py**
 
 Run **python3 -W error -B edge_phase.py** with NumPy 2.2.5 and SciPy 1.15.3 to evaluate the asymptotic correction. For independent numerical checks of the fourth-power projection curvature run **python3 -W error -B quartic_kernel.py** with NumPy 2.2.5.
 
+Run **python3 -W error -B quartic_atomic.py** and **python3 -W error -B drift_resonance.py** with NumPy 2.2.5 and SciPy 1.15.3 for the Gram trace identity, direct fourth-power derivatives, oriented cycles and sampled Fourier envelopes.
+
 Optional symbolic Jacobian checks use SymPy 1.14.0. Run each of `atomic_three.py`, `atomic_fixed.py` and `atomic_robust.py` with Python. Run `python3 atomic_spectral_test.py` with NumPy 2.2.5 for floating-point tests of the spectral theorem. Additional floating-point checks use `python3 -W error drift_local_check.py` with NumPy 2.2.5 and `python3 -W error lewis_check.py` with NumPy 2.2.5 and SciPy 1.15.3. None of the floating-point tests is used as a proof.
 
 ### Lean 4
@@ -114,7 +120,7 @@ lake exe cache get
 bash check-lean.sh
 ```
 
-Each file prints axiom dependencies. The twenty-nine files report 197 statements in total. The scope of these checks is limited.
+Each file prints axiom dependencies. The thirty-one files report 211 statements in total. The scope of these checks is limited.
 
 | File | Machine-checked part | Main steps outside Lean |
 | --- | --- | --- |
@@ -139,6 +145,8 @@ Each file prints axiom dependencies. The twenty-nine files report 197 statements
 | [CollisionLift.lean](CollisionLift.lean) | Operator kernel containment, row formula and dimension gap | Local parametrization, topology, fixed point and geometric realization |
 | [EdgePhase.lean](EdgePhase.lean) | Exact scalar maximin over integer offsets, shift and second-order identities, high-frequency square bound | Analytic sampling estimates, construction and convergence |
 | [QuarticKernel.lean](QuarticKernel.lean) | Determinant identity, moment substitution, least squares and curvature inequalities | Harmonics, change of basis and local-to-global argument |
+| [QuarticAtomic.lean](QuarticAtomic.lean) | Finite Gram identity, cube positivity, least squares and the quantitative trace bound under the six balance equations | Basis selection, derivatives, geometric interpretation, uniform criterion and general construction |
+| [Resonance.lean](Resonance.lean) | Finite dual estimate with equality support, two-jump algebra, terminal vertex and label bounds | Measures, all-frequency estimates, irrationality, matrix and circulation arguments |
 | [Lewis.lean](Lewis.lean) | Hyperbolic and tight-frame estimates, two-sided comparison under scalar sum hypotheses | Geometric trace conversion, ellipsoid optimization and the uniformity criterion |
 | [ArcSupport.lean](ArcSupport.lean) | Sine estimate, finite weighted sum and scalar bounds | Infinite dual, localization, bounded frequency gaps and uniqueness test |
 | [Drift.lean](Drift.lean) | Finite certificate implication, including shared-threshold rounding | Integer computation, connecting its outputs to the hypotheses, and the full moment region |
