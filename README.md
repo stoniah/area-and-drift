@@ -14,6 +14,10 @@ Take all coordinate minors of a frame, then measure that list with an $\ell_p$ n
 
 **An exact answer for projection in four dimensions.** The [projection theorem](power-window.md) gives the full range of powers for which every two-plane admits an area-decreasing projection on parallelograms. It is $p_0\le p\le4$, where $2^{1-p_0/2}=2p_0-1$ and $p_0$ is about 1.16728. Outside that interval even the atomic condition fails. At power six, alternating two projections with rational coefficients increases area on each round trip. Inside the interval, the projection property alone leaves the full atomic condition open at some powers.
 
+**The [trace theorem](power-trace.md) gives more in four dimensions.** The scalar atomic condition holds for $7/5\le p\le4$. On this range averaging the normalized first variations of different planes always increases rank above two. The uniform scalar condition holds on $[7/5,2]$. Between the projection threshold $p_0$ and $7/5$, the atomic condition is still unresolved here.
+
+**Prior work on this family.** [De Rosa, Firester and Tsiamis, Theorem 1.2 and Remark 2](https://arxiv.org/pdf/2609.20459v2#page=3) proved the uniform scalar condition on a one-sided interval up to two in all dimensions and already disproved the scalar condition for every $p>4$. Their example also yields an expanding projection for every such power by [a short additional calculation in section 8](power-window.md), hence failure of the atomic condition. We missed this comparison in the first version of the projection note.
+
 * [Two-planes in four dimensions](plucker.md) always satisfy the rank lower bound, as the authors proved. Their proof also works in larger ambient spaces for two-planes. Yet at $p=12$ two different planes can have the same first variation kernel. A rational inequality already disproves the stronger property suggested by the numerical experiments.
 * [Rank really can drop in higher dimensions](plucker-rank.md). At $p=12$ an average of rank-33 projections in 64 dimensions has rank 32. The construction works for every fixed $p\ge6$ in sufficiently high dimension and codimension. The norm uses exactly the usual coordinate minors.
 * [Every fixed power above four](plucker-haar.md) admits rank loss in sufficiently high dimension. The proof uses a random orthogonal matrix and a fixed point. Whether rank can drop anywhere in $[4/3,4]$ across all dimensions remains open here.
@@ -116,6 +120,8 @@ Run **python3 -W error -B quartic_atomic.py** and **python3 -W error -B drift_re
 
 Run **python3 -S -W error -B window_audit.py** for the exact rational projection and third-resonance angle checks. The numerical diagnostics **python3 -W error -B power_window.py** and **python3 -W error -B drift_two.py** use NumPy 2.2.5 and mpmath 1.3.0.
 
+Run **python3 -W error -B power_trace.py** for the separate trace and projection checks with NumPy 2.2.5.
+
 Optional symbolic Jacobian checks use SymPy 1.14.0. Run each of `atomic_three.py`, `atomic_fixed.py` and `atomic_robust.py` with Python. Run `python3 atomic_spectral_test.py` with NumPy 2.2.5 for floating-point tests of the spectral theorem. Additional floating-point checks use `python3 -W error drift_local_check.py` with NumPy 2.2.5 and `python3 -W error lewis_check.py` with NumPy 2.2.5 and SciPy 1.15.3. None of the floating-point tests is used as a proof.
 
 ### Lean 4
@@ -127,7 +133,7 @@ lake exe cache get
 bash check-lean.sh
 ```
 
-Each file prints axiom dependencies. The thirty-four files report 231 statements in total. The scope of these checks is limited.
+Each file prints axiom dependencies. The thirty-five files report 239 statements in total. The scope of these checks is limited.
 
 | File | Machine-checked part | Main steps outside Lean |
 | --- | --- | --- |
@@ -154,6 +160,7 @@ Each file prints axiom dependencies. The thirty-four files report 231 statements
 | [QuarticKernel.lean](QuarticKernel.lean) | Determinant identity, moment substitution, least squares and curvature inequalities | Harmonics, change of basis and local-to-global argument |
 | [QuarticAtomic.lean](QuarticAtomic.lean) | Finite Gram identity, cube positivity, least squares and the quantitative trace bound under the six balance equations | Basis selection, derivatives, geometric interpretation, uniform criterion and general construction |
 | [Resonance.lean](Resonance.lean) | Finite dual estimate with equality support, two-jump algebra, terminal vertex and label bounds | Measures, all-frequency estimates, irrationality, matrix and circulation arguments |
+| [PowerTrace.lean](PowerTrace.lean) | Scalar reduction, rational inequalities and signed group bound given block estimates | Trace identity, real powers, derivation of the block estimates and geometric consequences |
 | [PowerWindow.lean](PowerWindow.lean) | Simple completion, strict support under block hypotheses, threshold algebra and an exact expanding round trip | Real-power inequalities, second variation, global argument and switching equivalence |
 | [GlobalParabola.lean](GlobalParabola.lean) | Disk deletion, trigonometric loss, endpoint test and scale comparison | Compactness, frequency interpolation, optimality and realization |
 | [TwoJumps.lean](TwoJumps.lean) | Variance, cubic and quintic comparisons, affine mixing and rational margins | Phase constraints, trigonometric bounds, Jensen and corners |

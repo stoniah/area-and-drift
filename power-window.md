@@ -8,7 +8,7 @@ $$
 $$
 Throughout this interval the projection is unique at each plane and strictly decreases area on every other plane. The lower endpoint is included. Outside the interval some plane has no such projection. Two distinct planes then have the same first-variation kernel, which violates the atomic condition AC. In particular **every $p>4$ already fails AC in the smallest nontrivial dimension**. This strengthens the [earlier example at $p=12$](plucker.md). It does not assert a rank drop below two, which is impossible here.
 
-The result gives an exact range for the projection question and for kernel injectivity. Within the window these are necessary conditions for AC. At $p=2$ and [at $p=4$](quartic-atomic.md) we have the full scalar atomic condition. The proof here alone leaves open whether every intermediate power has AC.
+The result gives an exact range for the projection question and for kernel injectivity. Within the window these are necessary conditions for AC. At $p=2$ and [at $p=4$](quartic-atomic.md) we have the full scalar atomic condition. The [trace theorem](power-trace.md) gives SAC throughout $[7/5,4]$. The remaining lower portion of the projection window is unresolved here. See section 8 for the earlier counterexample of De Rosa, Firester and Tsiamis above four.
 
 ## 1. Simple support and the three products
 
@@ -107,3 +107,20 @@ For an input $v$ write $Z=\sum v_i^6$, $g_i=v_i^5$ and $s_v=(g-(g^\top Jg)/(2Z)\
 [PowerWindow.lean](PowerWindow.lean) checks simple completion in paired coordinates, positivity and strict support from the two-by-two inequalities, the algebraic sign of the derivative in (6), the threshold factorization and the rational two-letter example. The geometric reduction, real-power inequalities, second variation and endpoint argument are hand proofs. Run **python3 -W error -B power_window.py** with NumPy 2.2.5 and mpmath 1.3.0. The [script](power_window.py) tests six explicit violations, including $p=1.15$ and $p=4.1$, and 55,000 random comparisons inside the window. Floating-point comparisons are diagnostics. The example at $p=4.1$ has a relative increase of order $10^{-39}$, illustrating how easily a finite search can miss this obstruction.
 
 A second exact check in [window_audit.py](window_audit.py) constructs two actual four-by-two frames with those minors and computes their left inverses from row cofactors, independently of the simple-completion formula. The determinant gain is greater than $1/25000$ and the scalar atomic trace gap is strictly negative. Run **python3 -S -W error -B window_audit.py** with the standard library.
+
+## 8. Prior counterexample and what it already implies
+
+[De Rosa, Firester and Tsiamis, Remark 2, v2](https://arxiv.org/pdf/2609.20459v2#page=30) already refute SAC for **every** $p>4$ using two nearby graphs. Their result predates this note. Although failure of SAC alone need not show failure of AC, their actual pair also yields the latter by the following short argument.
+
+In our order of coordinates their unit-determinant graphs have unnormalized vectors
+$$
+ t=(1,1,r,-2r,d,-d),\qquad u=(1,1,2r,-r,d,-d),\qquad d=\sqrt{1-2r^2}.
+$$
+Write $Z=\sum|t_i|^p=\sum|u_i|^p$ and $g_i=|t_i|^{p-2}t_i$. Then $t^\top Ju=-r^2$ and
+$$
+ g^\top u-Z=-(2^{p-1}-1)r^p,\qquad
+ \frac{g^\top Jg}{2Z}
+ =\frac{1-(1-2r^2)^{p-1}-(2r^2)^{p-1}}{Z}
+ =\frac{p-1}{2}r^2+o(r^2).
+$$
+Hence $(g-(g^\top Jg)/(2Z)\,Jt)^\top u>Z$ for all sufficiently small $r>0$ when $p>4$. This is a strict projection failure by (1), so maximization gives the kernel collision. The two displayed graphs themselves need not have identical kernels. Thus the upper-side obstruction follows directly from their construction and the projection argument. The exact lower threshold and the positive projection interval require further work. See the [trace estimate](power-trace.md) for a positive result on part of the interval.
