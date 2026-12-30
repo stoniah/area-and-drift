@@ -5,8 +5,8 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 
-def run(name, expected=None):
-    cmd = [sys.executable, "-E", "-B", "-S", name]
+def run(name, expected=None, args=()):
+    cmd = [sys.executable, "-E", "-B", "-S", name, *args]
     out = subprocess.run(cmd, check=True, cwd=HERE, stdout=subprocess.PIPE, text=True)
     print(out.stdout, end="", flush=True)
     if expected and out.stdout != (HERE / expected).read_text():
@@ -14,6 +14,7 @@ def run(name, expected=None):
 
 if __name__ == "__main__":
     run("atomic_check.py")
+    run("plucker.py", args=("--exact",))
     run("atomic_jets.py")
     run("atomic_triple_check.py")
     run("drift_mini.py")
