@@ -19,6 +19,8 @@ Take all coordinate minors of a frame, then measure that list with an $\ell_p$ n
 * [Small powers also fail](small-power.md). At $p=1.02$, averaging the responses of five-planes in eight dimensions can give rank four. Every power $1<p<4/3$ fails in sufficiently high dimension. Three equally weighted planes suffice there and [for every fixed power above four](haar-triple.md).
 * [Positive results in any ambient dimension](rank-window.md) give the rank inequality for three-planes when $6/5\le p\le6$, four-planes when $4/3\le p\le4$ and codimension two when $11/10\le p\le11$. More generally an explicit neighborhood of two works for each fixed plane dimension or codimension. This covers the rank inequality alone.
 
+**How can we test the missing range?** [A projection test](collision-lift.md) lets us work in a smaller dimension. If the canonical projection onto even one plane increases the area of another plane, the rank inequality fails in some larger dimension at the same power. The proof uses a regular kernel collision, one extra line and cyclic direct sums. A separate topological argument turns non-strict projection inequalities into strict ones for real analytic areas.
+
 ### What else follows for the atomic condition
 
 * [The exact classification](atomic-spectrum.md) reduces a test over all distributions of planes to an eigenvalue inequality on every four-dimensional subspace. For positive quadratic two-areas, the atomic, exposed and scalar atomic conditions coincide. The **strict** spectral inequality characterizes both uniform scalar positivity and the quadratic exposed condition. This addresses a subclass of Questions 11.2 and 11.6.
@@ -49,6 +51,16 @@ The same constant is sharp for both denominators. Examples include balanced dire
 * [Why eigenvalues can miss the effect](drift-mixing.md) shows that the whole limiting region survives even if a doubly stochastic transition matrix becomes exactly uniform after finitely many steps. All its nontrivial eigenvalues are then zero. Normalization of the Laplacian is essential. [A polynomial estimate](drift-filter.md) improves the dependence on the number of steps and identifies the best order within a scalar approximation problem.
 * [The interval certificate](drift-checks.md) and [independent arithmetic implementation](drift-audit2.md) explain the computer-assisted enclosure and the comparison with rate-normalized generator spectra.
 
+### How much dissipation must accompany rotation?
+
+For the same matrices, let $x+iy=v^*Bv$ for a complex unit vector $v$. The horizontal coordinate measures dissipation and the vertical coordinate measures rotation. The [sharp inequality](drift-parabola.md) is
+
+$$
+ y^2\le (4/\pi)\,w(B)\,x .
+$$
+
+Equality requires $y=0$. Even circulant Laplacians approach this coefficient. At unit numerical radius the leftmost possible horizontal coordinate at height $y$ is $\pi y^2/4+O(y^4)$ near zero in the closure. [The fourth-order coefficient oscillates](drift-oscillation.md). The unique limiting distribution after rescaling has an explicit Bessel density. This analytic result concerns a different extremum from the maximum height $\Gamma$.
+
 ### Why four colors and five colors differ
 
 [The chord theorem](drift-chord.md) solves the sharp bound when the allowed graph has vector chromatic number $2\le t\le t_*$, where $4<t_*<5$. For a four-color template the answer is $(1+\sqrt2)/4$. At five colors a constraint on the first Fourier coefficient rules out this construction. The optimum above the transition for finite $t$ remains open here.
@@ -77,6 +89,8 @@ For the new numerical diagnostics run each of `balanced_cycles.py` (NumPy 2.2.5)
 
 For the new rank and Fourier results, run `python3 -S disk_active.py` for the integer proof alone, `python3 -S small_power.py` for an added direct floating-point derivative test, and `python3 rank_window.py` and `python3 disk_audit.py` with NumPy 2.2.5 for numerical checks of the rank estimates and a separate frequency scan.
 
+With NumPy 2.2.5 and SciPy 1.15.3, run **python3 -W error -B parabola_check.py** and **python3 -W error -B collision_lift.py** for numerical checks of the Bessel solution, signed perturbation and rank construction. The two proofs do not depend on these numerical outputs.
+
 Optional symbolic Jacobian checks use SymPy 1.14.0. Run each of `atomic_three.py`, `atomic_fixed.py` and `atomic_robust.py` with Python. Run `python3 atomic_spectral_test.py` with NumPy 2.2.5 for floating-point tests of the spectral theorem. Additional floating-point checks use `python3 -W error drift_local_check.py` with NumPy 2.2.5 and `python3 -W error lewis_check.py` with NumPy 2.2.5 and SciPy 1.15.3. None of the floating-point tests is used as a proof.
 
 ### Lean 4
@@ -88,7 +102,7 @@ lake exe cache get
 bash check-lean.sh
 ```
 
-Each file prints axiom dependencies. The twenty-five files report 168 statements in total. The scope of these checks is limited.
+Each file prints axiom dependencies. The twenty-seven files report 184 statements in total. The scope of these checks is limited.
 
 | File | Machine-checked part | Main steps outside Lean |
 | --- | --- | --- |
@@ -109,6 +123,8 @@ Each file prints axiom dependencies. The twenty-five files report 168 statements
 | [RankWindow.lean](RankWindow.lean) | Hyperbolic inequality, finite pairing estimate and explicit thresholds | Exterior contraction, Lewis position, trace tests and complex interpolation |
 | [FiniteGap.lean](FiniteGap.lean) | Frequency coefficient, support inequality and asymmetry | Measure duality, translations and singular mass |
 | [DiskContacts.lean](DiskContacts.lean) | Interpolation implication, stability, variance and arc inequalities | Integer verification, duality and realization |
+| [Parabola.lean](Parabola.lean) | Taylor estimates, the inner interval of the loss bound, interpolation algebra and two perturbation steps | Transform pair, supporting measure, outer intervals and limiting argument |
+| [CollisionLift.lean](CollisionLift.lean) | Operator kernel containment, row formula and dimension gap | Local parametrization, topology, fixed point and geometric realization |
 | [Lewis.lean](Lewis.lean) | Hyperbolic and tight-frame estimates, two-sided comparison under scalar sum hypotheses | Geometric trace conversion, ellipsoid optimization and the uniformity criterion |
 | [ArcSupport.lean](ArcSupport.lean) | Sine estimate, finite weighted sum and scalar bounds | Infinite dual, localization, bounded frequency gaps and uniqueness test |
 | [Drift.lean](Drift.lean) | Finite certificate implication, including shared-threshold rounding | Integer computation, connecting its outputs to the hypotheses, and the full moment region |
