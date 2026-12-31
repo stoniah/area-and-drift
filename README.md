@@ -45,6 +45,8 @@ Take all coordinate minors of a frame, then measure that list with an $\ell_p$ n
 
 **A limit on the concave barrier method.** The [rank-loss obstruction](barrier.md) rules out a proposed route to extending the [anisotropic Michael–Simon result of Firester and Tsiamis, Remark 2](https://arxiv.org/pdf/2608.31164v2#page=16) to all powers in all dimensions. The underlying inequality for rectifiable varifolds remains a separate question.
 
+**Can the inequality hold while all projected barriers fail?** [Yes, in every dimension $2\le k<n$](barrier-split.md). For one smooth positive integrand every average retains at least $k$ directions. The [ambient rank theorem of De Philippis, Gennaioli, Pigati and Rindler](https://arxiv.org/pdf/2609.34573#page=4) therefore gives the Michael–Simon inequality under its stated hypotheses. But each projection lets us split the same finite probability into groups whose projected averages are singular. This defeats all positive sums of the specified concave barriers. The example uses large changes of first derivatives, with no assertion of convexity or the full atomic condition.
+
 ### What else follows for the atomic condition
 
 * [Can the projections come from one area?](atomic-switching.md) For a continuous assignment of projections, a spectral test on finite products determines whether any common norm contracts their exterior actions. Every such norm induces the same area up to scale. Including partial shrinkages gives the non-strict scalar trace test.
@@ -79,6 +81,8 @@ The same constant is sharp for both denominators. Examples include balanced dire
 ### Which angles and Fourier tests matter at maximum rotation?
 
 The [optimal support](drift-parity.md) contains more than 91 percent of the positive semicircle. Two sufficiently high Fourier orders at which the disk constraint is strict must differ by at least eleven if their parities differ. If the support is connected, the asymptotic frequency of parity changes recovers the endpoint. The [reflected walk argument](drift-dual-gap.md) also gives uniqueness of the summable dual weights in that case, and an unconditional completeness theorem for the unused tests. Whether the support is connected remains open here. A [38-weight witness](arc_short.py) suffices for a short alternative proof of uniqueness of the optimizing probability itself.
+
+**How complicated is the optimal density?** [One analytic formula on the whole open interval is impossible](drift-knots.md). There must be at least two interior points where real analyticity fails. If the support is connected with an irrational endpoint in units of $\pi$, there are infinitely many. A description by finitely many analytic pieces extending through their endpoints would need at least five internal derivative jumps at the same odd order. This comes from studying the high Fourier orders where the disk constraints are strict. A [separate boundary estimate](drift-defect.md) shows that the remainder in the uniqueness argument is an atomless positive measure, zero for any optimizer of bounded variation.
 
 ### How much dissipation must accompany rotation?
 
@@ -166,6 +170,8 @@ python3 -W error -B tail_check.py
 python3 -W error -B block_check.py
 python3 -W error -B rank_order_check.py
 python3 -W error -B rank_stability.py
+python3 -W error -B drift_knots.py
+python3 -W error -B barrier_split.py
 ~~~
 
 The following commands check the new geometric identities with SymPy 1.14.0, the sparse certificate and relation cutoffs with the standard library, and the contact and quadrature diagnostics with NumPy 2.2.5 and mpmath 1.3.0. The certificate is a table of integer proof witnesses. Its regeneration is optional and uses SciPy 1.15.3 as described in [the sparse proof](drift-sparse.md).
@@ -200,13 +206,16 @@ lake exe cache get
 bash check-lean.sh
 ```
 
-Each file prints axiom dependencies. The fifty files report 375 statements in total. The scope of these checks is limited.
+Each file prints axiom dependencies. The 53 files report 398 statements in total. The scope of these checks is limited.
 
 | File | Machine-checked part | Main steps outside Lean |
 | --- | --- | --- |
 | [Atomic.lean](Atomic.lean) | Definiteness, simple coordinates, energy, averaged formula for every test matrix | Identification with the geometric first variation and lifting |
 | [Triple.lean](Triple.lean) | Obstruction for two projections, three scalar implications | Symplectic normal form, rank of the Jacobian and perturbations |
 | [BlockArea.lean](BlockArea.lean) | Eigenvalue bounds, curvature absorption, mixture and finite Jensen obstruction | Uniform block estimates and the exterior norm construction |
+| [BarrierSplit.lean](BarrierSplit.lean) | Group weights, strict margins, finite recombination and trace gap | Orbit averages, convex separation, smooth realization and lift |
+| [KnotCount.lean](KnotCount.lean) | Consecutive zeros, translated blocks and counting | Analytic localization, periodic reduction and dual averaging |
+| [BoundaryDefect.lean](BoundaryDefect.lean) | Complex cancellation, interval shifts and a square estimate | Weak limits, atomlessness and regularity consequences |
 | [RankOrder.lean](RankOrder.lean) | Angle errors, scalar trace bounds and exact negative endpoint formula | Principal frames, determinant comparisons and chart construction |
 | [RankStability.lean](RankStability.lean) | Partial rotation, trace identities and final polynomial inequality | Graph estimate, Schatten comparisons and averaging |
 | [Area.lean](Area.lean) | Scalar support uniqueness and spectral inequalities | Cone reduction, global equivalence, metric classification |
