@@ -10,6 +10,8 @@ Two independent lines of research with proofs, exact arithmetic checks and parti
 
 **[How many planes are needed?](rank-one-size.md)** For $k$-planes in dimension $k+2$, with $k\ge2$, the minimum for a rank-one average is exactly $2+\lceil k/2\rceil$. The lower bound allows arbitrary projections and positive weights. The matching construction uses a single inner product and equal weights. It builds the projections first, then fits the area to their derivatives.
 
+**[Why does a fourth plane make such a difference?](small-mixtures.md)** In ambient dimension at least $2k$, three $k$-planes always retain at least half the directions, but four can collapse to one. In general codimension $d\ge2$ the minimum rank for three is $\max(k-d,\lceil k/2\rceil)$. For $k\ge3$, four can reach rank one exactly when $\max(k-d,0)^2\le k+d$. Necessity allows arbitrary oblique projections. The matching examples come from a single quadratic area.
+
 [Quadratic area and projections](area.md) gives a four-dimensional spectral criterion for projecting onto each plane without increasing the area of parallelograms. Applied to the classical Busemann–Straus example it gives the exact threshold $\varepsilon=1$. Contracting a prescribed norm on *every* exterior vector is a stronger requirement.
 
 ### Does strict area decrease guarantee the atomic condition?
@@ -190,6 +192,8 @@ Run **python3 -W error -B power_trace.py** for the separate trace and projection
 
 Run **python3 -W error -B drift_even.py** for the three-jump tests with NumPy 2.2.5 and mpmath 1.3.0.
 
+For three and four planes run **python3 -B -W error small_mixtures.py** with SymPy 1.14.0. It checks seven projection sums exactly and computes the full quadratic form for four-planes in seven dimensions.
+
 For the minimum number of planes run **OPENBLAS_NUM_THREADS=1 python3 -B -W error rank_one_size.py** with NumPy 2.2.5 and SymPy 1.14.0. This builds exact Gram matrices in dimensions five and six and tests larger projection sums numerically. For the signed Fourier relaxation run **python3 -B -W error drift_signed.py** with NumPy 2.2.5 for grid and interval diagnostics.
 
 For the weighted rank-one examples and kernel collision run **python3 -S -B -W error weighted_faces.py** with Python 3.11 or later. This checks exact rational averages. For the phase equations run **OPENBLAS_NUM_THREADS=1 python3 -B -W error drift_inverse.py** with NumPy 2.2.5 and SciPy 1.15.3. This compares two curvature matrices on a finite approximation.
@@ -255,7 +259,7 @@ lake exe cache get
 bash check-lean.sh
 ```
 
-Each file prints axiom dependencies. The 73 files report 570 statements in total. The scope of these checks is limited.
+Each file prints axiom dependencies. The 74 files report 575 statements in total. The scope of these checks is limited.
 
 | File | Machine-checked part | Main steps outside Lean |
 | --- | --- | --- |
@@ -310,6 +314,7 @@ Each file prints axiom dependencies. The 73 files report 570 statements in total
 | [ShortRelations.lean](ShortRelations.lean) | Sine and correlation inequalities, attenuations and two-disk estimate | Lattice transfer, finiteness and attainment |
 | [JumpLadder.lean](JumpLadder.lean) | Alias signs and splitting, coefficient signs under the recurrences and Basel bound, finite variance collapse, scale and slope implications | Moment limits, interpolation, uniform positivity, isolation and corner widths |
 | [JumpProgression.lean](JumpProgression.lean) | Scalar peak and derivative tests | Global peak count and compactness argument |
+| [SmallMixtures.lean](SmallMixtures.lean) | Three-projection half-rank lower bound and splitting identities | Commutator count, sharpness and simultaneous realization |
 | [RankOneSize.lean](RankOneSize.lean) | Abstract lower bound for the factored mean, nullity transfer, construction identities | Input factorization and eigenvalue, quotient geometry, common exterior norm |
 | [WeightedFaces.lean](WeightedFaces.lean) | Graph variations, block identities, balancing, convex bounds | Real powers, weight construction, separation and rank conclusions |
 | [GramPower.lean](GramPower.lean) | Real-power tangent bound, finite tensor positivity, diagonal sign, paired trace gap and absorption | Frame normalization, binomial series, derivative representation and geometric conclusions |

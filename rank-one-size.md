@@ -81,7 +81,7 @@ Finally on $k$-vectors use the norm $t\mapsto\sqrt{G(*t,*t)}$ with Euclidean Hod
 
 ## 4. Scope and verification
 
-This gives the exact support requirement for maximal rank loss in the codimension of [Jakimiuk, Kolasiński and Leśniak, Question 11.8](https://arxiv.org/pdf/2607.22782v1#page=46). Compare [the diagonal construction](weighted-faces.md) which works in all intermediate dimensions and codimensions with more planes. The interpolation here generally introduces cross terms. Total convexity is not asserted. Whether the bound (1) always suffices for higher codimension remains open here.
+This gives the exact support requirement for maximal rank loss in the codimension of [Jakimiuk, Kolasiński and Leśniak, Question 11.8](https://arxiv.org/pdf/2607.22782v1#page=46). Compare [the diagonal construction](weighted-faces.md) which works in all intermediate dimensions and codimensions with more planes. The interpolation here generally introduces cross terms. Total convexity is not asserted. The [three- and four-plane classification](small-mixtures.md) shows that the bound (1) can be insufficient in higher codimension, already for three-planes in six dimensions.
 
 The projection sum belongs to a much broader subject of sums of matrices with prescribed conjugacy classes. Compare [Crawley-Boevey](https://arxiv.org/abs/math/0103101), which studies an irreducibility condition. The real construction here directly arranges the exterior interpolation as well. Priority is undetermined. This is a proposed hand proof.
 
