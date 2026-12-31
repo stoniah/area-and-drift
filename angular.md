@@ -1,5 +1,8 @@
 # Two-plane area projections in any ambient dimension
 
+> **Later result.** The [Gram matrix proof](gram-power.md) establishes the stronger trace inequality for two-planes throughout $2\le p\le4$. The distinction below concerns the reach of the mixed-area proof alone.
+
+
 A two-plane in a large space has many coordinate shadows. If area is the $p$-norm of all those signed shadows, can one project onto a specified plane without increasing any parallelogram's area? The answer can depend on how many ambient coordinates are available.
 
 * **Yes in every dimension for $2\le p\le4$.** The projection strictly decreases the area of every other plane, with a quantitative estimate. Every $p>4$ already fails in [dimension four](power-window.md), so four is the exact upper endpoint for this question.
