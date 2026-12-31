@@ -14,7 +14,9 @@ Take all coordinate minors of a frame, then measure that list with an $\ell_p$ n
 
 **An exact answer for projection in four dimensions.** The [projection theorem](power-window.md) gives the full range of powers for which every two-plane admits an area-decreasing projection on parallelograms. It is $p_0\le p\le4$, where $2^{1-p_0/2}=2p_0-1$ and $p_0$ is about 1.16728. Outside that interval even the atomic condition fails. At power six, alternating two projections with rational coefficients increases area on each round trip. Inside the interval, the projection property alone leaves the full atomic condition open at some powers.
 
-**The [trace theorem](power-trace.md) gives more in four dimensions.** The scalar atomic condition holds for $7/5\le p\le4$. On this range averaging the normalized first variations of different planes always increases rank above two. The uniform scalar condition holds on $[7/5,2]$. Between the projection threshold $p_0$ and $7/5$, the atomic condition is still unresolved here.
+**The [trace theorem](power-trace.md) gives more in four dimensions.** The scalar atomic condition holds for $7/5\le p\le4$. On this range averaging the normalized first variations of different planes always increases rank above two. The uniform scalar condition holds on $[7/5,2]$. Whether the global condition holds throughout the interval from $p_0$ to $7/5$ remains unresolved here.
+
+**How can the global test fail in the gap?** The [local estimate](power-local.md) rules out all sufficiently close pairs. At the endpoint the gap can be as small as a constant times the fourth power of the distance. Only finitely many planes admit this degeneracy. A separate [diagonal orbit argument](power-orbit.md) covers any two distinct planes obtained from one another by stretching the coordinate axes by positive factors, however far apart. A remaining obstruction would have to involve separated planes outside those orbits.
 
 **Prior work on this family.** [De Rosa, Firester and Tsiamis, Theorem 1.2 and Remark 2](https://arxiv.org/pdf/2609.20459v2#page=3) proved the uniform scalar condition on a one-sided interval up to two in all dimensions and already disproved the scalar condition for every $p>4$. Their example also yields an expanding projection for every such power by [a short additional calculation in section 8](power-window.md), hence failure of the atomic condition. We missed this comparison in the first version of the projection note.
 
@@ -86,7 +88,11 @@ The result accounts for the shift between the sampled integer frequencies and th
 
 [Three jump sizes are optimal at the even indices](drift-even.md). The first example has cap $(3+2\sqrt2)/8$ and efficiency $(1+\sqrt2)/4$. The optimal jumps are $1/2,1,3/2$. Every even index gives another corner interlaced with the odd ones. At any sufficiently close but different cap at least four jump lengths are necessary. The main scalar inequality for the upper bound is proved in Lean for every admissible real parameter.
 
-[Why three lengths must share a common unit](drift-rank.md). Except at the odd caps, even arbitrarily many jumps with just one independent integer relation stay a positive distance below the best efficiency. The exact optimizer between the known corners remains unknown here.
+[Why three lengths must share a common unit](drift-rank.md). Except at the odd caps, even arbitrarily many jumps with just one independent integer relation stay a positive distance below the best efficiency. [Equally spaced triples](drift-progressions.md) occur only at the even indices. The case of unequal gaps remains unresolved here.
+
+**There is no upper bound on the number of lengths needed.** For every integer $n\ge2$, infinitely many exit-rate caps near one half have [exactly $n$ jump lengths in the unique optimum](drift-ladders.md). Even a small change of cap [forces more lengths](drift-lock.md). This is a result about the limiting efficiency problem. Whether a single cap strictly between one half and one forces infinitely many lengths remains open here.
+
+**What determines the extra jumps?** Near the threshold two main lengths carry almost all the weight, yet their Fourier contributions can reinforce one another too much. A [sixth-order loss formula](drift-satellites.md) determines the first cost of correcting the peaks and the limiting positions and weights after folding about the center. A [slope formula](drift-corners.md) quantifies the corners at the exact grid solutions. Neither argument uses the numerical enclosure for the maximum height.
 
 ### Why four colors and five colors differ
 
@@ -128,6 +134,18 @@ Run **python3 -W error -B power_trace.py** for the separate trace and projection
 
 Run **python3 -W error -B drift_even.py** for the three-jump tests with NumPy 2.2.5 and mpmath 1.3.0.
 
+The grid system, alias comparisons, polynomial root tests and local geometry calculations can be run with the following commands. Use mpmath 1.3.0 and NumPy 2.2.5. The optional final optimization also uses SciPy 1.15.3. Floating-point searches are diagnostics.
+
+~~~sh
+python3 -W error -B drift_ladders.py
+python3 -W error -B drift_grid_roots.py
+python3 -W error -B drift_corners.py
+python3 -W error -B drift_progressions.py
+python3 -W error -B power_local.py
+python3 -W error -B power_orbit.py
+python3 -W error -B trace_search.py
+~~~
+
 Optional symbolic Jacobian checks use SymPy 1.14.0. Run each of `atomic_three.py`, `atomic_fixed.py` and `atomic_robust.py` with Python. Run `python3 atomic_spectral_test.py` with NumPy 2.2.5 for floating-point tests of the spectral theorem. Additional floating-point checks use `python3 -W error drift_local_check.py` with NumPy 2.2.5 and `python3 -W error lewis_check.py` with NumPy 2.2.5 and SciPy 1.15.3. None of the floating-point tests is used as a proof.
 
 ### Lean 4
@@ -139,7 +157,7 @@ lake exe cache get
 bash check-lean.sh
 ```
 
-Each file prints axiom dependencies. The thirty-seven files report 260 statements in total. The scope of these checks is limited.
+Each file prints axiom dependencies. The forty-one files report 287 statements in total. The scope of these checks is limited.
 
 | File | Machine-checked part | Main steps outside Lean |
 | --- | --- | --- |
@@ -169,6 +187,10 @@ Each file prints axiom dependencies. The thirty-seven files report 260 statement
 | [PowerTrace.lean](PowerTrace.lean) | Scalar reduction, rational inequalities and signed group bound given block estimates | Trace identity, real powers, derivation of the block estimates and geometric consequences |
 | [EvenJump.lean](EvenJump.lean) | The trigonometric inequality in section 3 and exact equality set on the whole half-line | Peak analysis, application to measures, corners, interlacing and isolation |
 | [RankPhase.lean](RankPhase.lean) | Support exclusion, phase inequality for unequal multipliers and single-pattern curvature step | Duality, torus reduction, remaining phase cases and uniform gap |
+| [JumpLadder.lean](JumpLadder.lean) | Alias signs and splitting, coefficient signs under the recurrences and Basel bound, finite variance collapse, scale and slope implications | Moment limits, interpolation, uniform positivity, isolation and corner widths |
+| [JumpProgression.lean](JumpProgression.lean) | Scalar peak and derivative tests | Global peak count and compactness argument |
+| [PowerOrbit.lean](PowerOrbit.lean) | Balancing, numerical margins and the trace implication from the scalar estimate | Orbit reduction and hyperbolic estimates |
+| [PowerLocal.lean](PowerLocal.lean) | Critical coefficient, signs, secant and midpoint estimates under stated hypotheses | The Taylor expansion, uniformity and rank consequence |
 | [PowerWindow.lean](PowerWindow.lean) | Simple completion, strict support under block hypotheses, threshold algebra and an exact expanding round trip | Real-power inequalities, second variation, global argument and switching equivalence |
 | [GlobalParabola.lean](GlobalParabola.lean) | Disk deletion, trigonometric loss, endpoint test and scale comparison | Compactness, frequency interpolation, optimality and realization |
 | [TwoJumps.lean](TwoJumps.lean) | Variance, cubic and quintic comparisons, affine mixing and rational margins | Phase constraints, trigonometric bounds, Jensen and corners |
