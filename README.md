@@ -49,6 +49,8 @@ Take all coordinate minors of a frame, then measure that list with an $\ell_p$ n
 
 **How close to Euclidean can failure occur?** For $k$-planes in dimension $2k$, measure how far the preferred projections tilt away from perpendicular ones. There is an [exact threshold for arbitrary projection families](barrier-threshold.md) in operator norm. It is asymptotic to $1.659688/k$ (rounded). Even [smooth, uniformly elliptic examples](barrier-elliptic.md) can break the method just above that scale. They satisfy the uniform scalar atomic condition and come from strictly convex exterior norms whose squared-norm Hessians approach the Euclidean ones uniformly. An [analysis of all Schatten norms](barrier-spike.md) finds a transition between putting the tilt in one direction and spreading it equally. The limit laws used for random matrices are established results. The application to sharp barrier thresholds is a proposed result pending independent review.
 
+**How much does concentration change the answer?** When measuring the square root of the sum of squared tilts, one bad direction is asymptotically worst. Its leading radius factor is about $1.3959$ in units of $1/\sqrt{k}$. [A two-column Gaussian integral](barrier-root.md) reduces the defining infinite random minimum to two ordinary integrals and certifies its parameter lies strictly between $.48$ and $.49$. The derivation also gives a two-by-two matrix distribution for testing a subtraction in one or two directions near the smallest real Wishart eigenvalues.
+
 ### What else follows for the atomic condition
 
 * [Can the projections come from one area?](atomic-switching.md) For a continuous assignment of projections, a spectral test on finite products determines whether any common norm contracts their exterior actions. Every such norm induces the same area up to scale. Including partial shrinkages gives the non-strict scalar trace test.
@@ -85,6 +87,8 @@ The same constant is sharp for both denominators. Examples include balanced dire
 The [optimal support](drift-parity.md) contains more than 91 percent of the positive semicircle. Two sufficiently high Fourier orders at which the disk constraint is strict must differ by at least eleven if their parities differ. If the support is connected, the asymptotic frequency of parity changes recovers the endpoint. The [reflected walk argument](drift-dual-gap.md) also gives uniqueness of the summable dual weights in that case, and an unconditional completeness theorem for the unused tests. Whether the support is connected remains open here. A [38-weight witness](arc_short.py) suffices for a short alternative proof of uniqueness of the optimizing probability itself.
 
 **How complicated is the optimal density?** [One analytic formula on the whole open interval is impossible](drift-knots.md). There must be at least two interior points where real analyticity fails. If the support is connected with an irrational endpoint in units of $\pi$, there are infinitely many. A description by finitely many analytic pieces extending through their endpoints would need at least five internal derivative jumps at the same odd order. This comes from studying the high Fourier orders where the disk constraints are strict. A [separate boundary estimate](drift-defect.md) shows that the remainder in the uniqueness argument is an atomless positive measure, zero for any optimizer of bounded variation.
+
+**Could a smooth curve still work?** [Even with gaps in the support](drift-roughness.md), there must be at least five distinct interior points without an infinitely differentiable neighborhood. If there are only finitely many such points, at least five interior failures occur at rational multiples of $\pi$. The key observation is that two nonnegative functions vanish wherever the other is positive. How fast their overlap grows under a shift imposes finite smoothness on the optimum. This gives a count without assuming connected support. Locating the breaks precisely still requires additional information.
 
 **Can we say where it loses smoothness?** [A conditional location theorem](drift-interlace.md) gives at least four specific interior points. Take the last angle in the support, repeatedly add that angle and fold the result back to $[0,\pi]$ by reflection. The second through fifth such points must be singular if the dual inequality is an equality throughout the support interval. Connected support suffices. The same condition is equivalent to an interpolation formula which forces the zeros of two analytic functions to interlace the unused frequency orders, after accounting for the required integer zeros. Whether this condition holds remains open here.
 
@@ -147,6 +151,8 @@ python3 -S verify.py
 ```
 
 This checks the three-plane and four-plane configurations and derivative minors using exact fractions. It verifies the rational projection violation and the three finite rank-drop bounds for coordinate power norms. It checks the projected derivative at 27 finite examples and the three-plane power construction's endpoint inequalities and block formulas. It checks the small-power inequalities, complementary derivatives, projection sums and all 32 strict endpoint comparisons in the four-mode proof. It checks finite mixing powers and median weights in exact rational examples. It verifies the small uniqueness witnesses by direct sums. It also checks the high-precision Fourier witnesses with a fixed-point FFT and repeats those checks with a chirp transform using exact decimal polynomial multiplication. The last step is the most memory intensive. For just the small uniqueness inputs run `python3 -S drift_mini.py`. For the first geometric example run `python3 -S atomic_check.py`.
+
+For the [hard-edge integral](barrier-root.md), run **python3 -S -W error -B barrier_root.py** for the integer certificate. The optional quadrature uses NumPy 2.2.5 and SciPy 1.15.3 with **python3 -W error -B barrier_root.py --float**. The independent reweighting simulations use NumPy 2.2.5 with **python3 -W error -B two_probe_check.py**.
 
 For the coordinate power certificates alone run `python3 -S plucker.py --exact`. With NumPy 2.2.5 installed, run `python3 plucker.py` for independent derivative checks and `python3 drift_graph.py` for finite network constructions and numerical tests.
 
@@ -216,7 +222,7 @@ lake exe cache get
 bash check-lean.sh
 ```
 
-Each file prints axiom dependencies. The 56 files report 429 statements in total. The scope of these checks is limited.
+Each file prints axiom dependencies. The 58 files report 441 statements in total. The scope of these checks is limited.
 
 | File | Machine-checked part | Main steps outside Lean |
 | --- | --- | --- |
@@ -224,6 +230,8 @@ Each file prints axiom dependencies. The 56 files report 429 statements in total
 | [Triple.lean](Triple.lean) | Obstruction for two projections, three scalar implications | Symplectic normal form, rank of the Jacobian and perturbations |
 | [BlockArea.lean](BlockArea.lean) | Eigenvalue bounds, curvature absorption, mixture and finite Jensen obstruction | Uniform block estimates and the exterior norm construction |
 | [EllipticBarrier.lean](EllipticBarrier.lean) | Matrix repair, mass and balance, trace estimate, tilt threshold algebra, rank-one and transition tests | Orbit averaging, hard-edge limits, smooth construction |
+| [EdgeRoot.lean](EdgeRoot.lean) | Exponential and gamma bounds, angular monotonicity and two determinant identities | Random matrix laws, integration and integer program |
+| [Roughness.lean](Roughness.lean) | Impossibility of simultaneous moment cancellation, finite differences and frequency overlap | Renewal, Fourier localization and boundary arguments |
 | [ResidueSigns.lean](ResidueSigns.lean) | Envelope argument, finite remainder, low-frequency tests, paired poles, moment sign | Rational certificate, Fourier series and smoothness conclusions |
 | [Interlace.lean](Interlace.lean) | Signed kernel, moment division and propagation of a finite cosine bound | Critical sampling, infinite series and singularity transfer |
 | [BarrierSplit.lean](BarrierSplit.lean) | Group weights, strict margins, finite recombination and trace gap | Orbit averages, convex separation, smooth realization and lift |
