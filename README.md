@@ -14,6 +14,10 @@ Two independent lines of research with proofs, exact arithmetic checks and parti
 
 **[Three planes suffice](strict-three.md)** for an average of rank exactly two. This failure persists under small changes of the area in four dimensions. Two planes cannot do it under strict projection decrease. The three-plane construction extends to every dimension and codimension at least two. This is a different failure from the quadratic example above, where the average rank actually drops below the plane dimension.
 
+**Even the lower rank bound fails.** The [block construction](strict-block.md) combines small four-dimensional examples while preserving the projection property on arbitrary tilted planes. It gives a smooth strongly convex totally convex exterior norm for which an average of rank-$(2q+1)$ first variations has rank $2q$ in dimension $4q$ for all sufficiently large $q$.
+
+**How close to perpendicular can the projections be?** Suppose every canonical projection decreases area and differs from the orthogonal projection by at most $\eta$ in operator norm. As $\eta$ tends to zero, the smallest plane dimension allowing any rank loss has [order $\eta^{-4}$](rank-order.md). The [stronger estimate](rank-stability.md) controls both the missing dimensions and how far the planes spread around the range of their average. The sum of fourth powers of the singular values of each projection error is the critical quantity. The proof covers approximate rank too.
+
 **How can one verify all projections?** The [horizontal Hessian criterion](horizontal.md) tests locally Lipschitz first derivatives using a matrix of second derivatives at almost every plane. In the [smooth, nondegenerate case](horizontal-smooth.md) even a nonzero determinant suffices and gives a smooth strongly convex totally convex extension. At lower regularity [one area can have arbitrarily small clusters](strict-cusp.md) violating the rank condition despite strict projections and every Hölder exponent below one for its gradient.
 
 ### Do ordinary power norms of the coordinate areas work?
@@ -38,6 +42,8 @@ Take all coordinate minors of a frame, then measure that list with an $\ell_p$ n
 **The fourth power satisfies the scalar atomic condition on two-planes.** The [Gram matrix proof](quartic-atomic.md) works in any ambient dimension. It also covers codimension two for ordinary coordinate minors and gives a new class of areas in arbitrary dimension via a convex minimization. A quantitative estimate separates distinct planes. The loss of quadratic separation for some measurements has an exact spanning criterion. A [different proof using harmonics](quartic-kernel.md) establishes the strict area projection property alone.
 
 **How can we test the missing range?** [A projection test](collision-lift.md) lets us work in a smaller dimension. If the canonical projection onto even one plane increases the area of another plane, the rank inequality fails in some larger dimension at the same power. The proof uses a regular kernel collision, one extra line and cyclic direct sums. A separate topological argument turns non-strict projection inequalities into strict ones for real analytic areas.
+
+**A limit on the concave barrier method.** The [rank-loss obstruction](barrier.md) rules out a proposed route to extending the [anisotropic Michael–Simon result of Firester and Tsiamis, Remark 2](https://arxiv.org/pdf/2608.31164v2#page=16) to all powers in all dimensions. The underlying inequality for rectifiable varifolds remains a separate question.
 
 ### What else follows for the atomic condition
 
@@ -69,6 +75,10 @@ The same constant is sharp for both denominators. Examples include balanced dire
 * [How many edges does this take?](drift-local.md) For the operator norm, the optimal deficit with $E$ available directed edges has order $1/(E+1)$. A network reaching the best dimension rate must be dense. The proof recovers the step law at individual vertices in weighted mean and shows that vertex phases approach the uniform distribution.
 * [Why eigenvalues can miss the effect](drift-mixing.md) shows that the whole limiting region survives even if a doubly stochastic transition matrix becomes exactly uniform after finitely many steps. All its nontrivial eigenvalues are then zero. Normalization of the Laplacian is essential. [A polynomial estimate](drift-filter.md) improves the dependence on the number of steps and identifies the best order within a scalar approximation problem.
 * [The interval certificate](drift-checks.md) and [independent arithmetic implementation](drift-audit2.md) explain the computer-assisted enclosure and the comparison with rate-normalized generator spectra.
+
+### Which angles and Fourier tests matter at maximum rotation?
+
+The [optimal support](drift-parity.md) contains more than 91 percent of the positive semicircle. Two sufficiently high Fourier orders at which the disk constraint is strict must differ by at least eleven if their parities differ. If the support is connected, the asymptotic frequency of parity changes recovers the endpoint. The [reflected walk argument](drift-dual-gap.md) also gives uniqueness of the summable dual weights in that case, and an unconditional completeness theorem for the unused tests. Whether the support is connected remains open here. A [38-weight witness](arc_short.py) suffices for a short alternative proof of uniqueness of the optimizing probability itself.
 
 ### How much dissipation must accompany rotation?
 
@@ -146,6 +156,18 @@ Run **python3 -W error -B power_trace.py** for the separate trace and projection
 
 Run **python3 -W error -B drift_even.py** for the three-jump tests with NumPy 2.2.5 and mpmath 1.3.0.
 
+For the parity argument the first two commands below check the long positive interval and the third verifies the smaller witness used in the alternative uniqueness proof. These three use only the standard library. The remaining programs are diagnostics with NumPy 2.2.5. The shrinking-chart check also uses SymPy 1.14.0. Their numerical samples do not certify the universal geometric bounds or the topology of the optimal support.
+
+~~~sh
+python3 -S -W error -B drift_bluestein.py
+python3 -S -W error -B drift_arc.py
+python3 -S -W error -B arc_short.py
+python3 -W error -B tail_check.py
+python3 -W error -B block_check.py
+python3 -W error -B rank_order_check.py
+python3 -W error -B rank_stability.py
+~~~
+
 The following commands check the new geometric identities with SymPy 1.14.0, the sparse certificate and relation cutoffs with the standard library, and the contact and quadrature diagnostics with NumPy 2.2.5 and mpmath 1.3.0. The certificate is a table of integer proof witnesses. Its regeneration is optional and uses SciPy 1.15.3 as described in [the sparse proof](drift-sparse.md).
 
 ~~~sh
@@ -178,12 +200,15 @@ lake exe cache get
 bash check-lean.sh
 ```
 
-Each file prints axiom dependencies. The forty-six files report 335 statements in total. The scope of these checks is limited.
+Each file prints axiom dependencies. The fifty files report 375 statements in total. The scope of these checks is limited.
 
 | File | Machine-checked part | Main steps outside Lean |
 | --- | --- | --- |
 | [Atomic.lean](Atomic.lean) | Definiteness, simple coordinates, energy, averaged formula for every test matrix | Identification with the geometric first variation and lifting |
 | [Triple.lean](Triple.lean) | Obstruction for two projections, three scalar implications | Symplectic normal form, rank of the Jacobian and perturbations |
+| [BlockArea.lean](BlockArea.lean) | Eigenvalue bounds, curvature absorption, mixture and finite Jensen obstruction | Uniform block estimates and the exterior norm construction |
+| [RankOrder.lean](RankOrder.lean) | Angle errors, scalar trace bounds and exact negative endpoint formula | Principal frames, determinant comparisons and chart construction |
+| [RankStability.lean](RankStability.lean) | Partial rotation, trace identities and final polynomial inequality | Graph estimate, Schatten comparisons and averaging |
 | [Area.lean](Area.lean) | Scalar support uniqueness and spectral inequalities | Cone reduction, global equivalence, metric classification |
 | [Total.lean](Total.lean) | Capsule gauge and the two linear projections | Simple gradients, convex extension, axisymmetric classification |
 | [SpectrumAC.lean](SpectrumAC.lean) | Scalar moment bounds and endpoint identity | Trace estimate, compactness and ambient second variation |
@@ -221,6 +246,7 @@ Each file prints axiom dependencies. The forty-six files report 335 statements i
 | [GlobalParabola.lean](GlobalParabola.lean) | Disk deletion, trigonometric loss, endpoint test and scale comparison | Compactness, frequency interpolation, optimality and realization |
 | [TwoJumps.lean](TwoJumps.lean) | Variance, cubic and quintic comparisons, affine mixing and rational margins | Phase constraints, trigonometric bounds, Jensen and corners |
 | [Lewis.lean](Lewis.lean) | Hyperbolic and tight-frame estimates, two-sided comparison under scalar sum hypotheses | Geometric trace conversion, ellipsoid optimization and the uniformity criterion |
+| [ArcParity.lean](ArcParity.lean) | Scalar inequalities, parity, separation, reflected walk and finite cancellation | Entire functions, numerical inputs, convolution and dual recovery |
 | [ArcSupport.lean](ArcSupport.lean) | Sine estimate, finite weighted sum and scalar bounds | Infinite dual, localization, bounded frequency gaps and uniqueness test |
 | [Drift.lean](Drift.lean) | Finite certificate implication, including shared-threshold rounding | Integer computation, connecting its outputs to the hypotheses, and the full moment region |
 | [UniqueLaw.lean](UniqueLaw.lean) | Six scalar steps excluding a pair of small dual frequencies under the stated estimates | Contact argument, sampling, transport and numerical inputs |
