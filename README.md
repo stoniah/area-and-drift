@@ -8,6 +8,8 @@ Two independent lines of research with proofs, exact arithmetic checks and parti
 
 **[Can any number of dimensions collapse to one?](weighted-faces.md)** Yes, even when area is the square root of a weighted sum of squared coordinate minors. In every dimension and codimension at least two there are strictly positive weights for which the convex hull of responses contains a neighborhood of a rank-one matrix within the trace hyperplane. The construction enlarges one off-diagonal entry at a time. The same multipliers of the minors work for all finite powers above one. The mixture may depend on the power.
 
+**[How many planes are needed?](rank-one-size.md)** For $k$-planes in dimension $k+2$, with $k\ge2$, the minimum for a rank-one average is exactly $2+\lceil k/2\rceil$. The lower bound allows arbitrary projections and positive weights. The matching construction uses a single inner product and equal weights. It builds the projections first, then fits the area to their derivatives.
+
 [Quadratic area and projections](area.md) gives a four-dimensional spectral criterion for projecting onto each plane without increasing the area of parallelograms. Applied to the classical Busemann–Straus example it gives the exact threshold $\varepsilon=1$. Contracting a prescribed norm on *every* exterior vector is a stronger requirement.
 
 ### Does strict area decrease guarantee the atomic condition?
@@ -95,6 +97,7 @@ The same constant is sharp for both denominators. Examples include balanced dire
 * [Can the jumps be kept short in both directions?](drift-reach.md) The smallest symmetric bound on the magnitude of an optimal real jump lies strictly above $3\pi/2$ and at most $2\pi$. Five Fourier contacts certify a lower bound even for nearly optimal laws with rare large jumps.
 * [Can the actual jump lengths have different optimal laws?](drift-modes.md) Consecutive slack orders at even distance supply perturbations preserving the disk inequalities. Two extra density assumptions make them probabilities. Under a separate contact hypothesis, a rank-one spectral calculation shows why the odd distances cannot supply independent directions. Unconditional uniqueness of the jump law within one turn is open here.
 * [Can the angle law be reconstructed from the unused tests?](drift-inverse.md) Under full contact there is one unknown zero per even gap. The integral equations for these zeros have a nonsingular derivative on every finite group at the true solution. Full contact and the full set of unused tests are still unknown. Independently of these assumptions, allowing slightly over one turn gives infinitely many optimal jump distributions, even with zero conditional means.
+* [What does positivity contribute?](drift-signed.md) Allow negative mass only on the upper semicircle. The optimum reaches $2/\pi$ at an explicit budget, with a cubic deficit just below the transition. Restricting the location of negative mass gives a test for full contact. These are relaxed Fourier problems and a signed witness need not correspond to a network.
 * [The interval certificate](drift-checks.md) and [independent arithmetic implementation](drift-audit2.md) explain the computer-assisted enclosure and the comparison with rate-normalized generator spectra.
 
 ### Which angles and Fourier tests matter at maximum rotation?
@@ -187,6 +190,8 @@ Run **python3 -W error -B power_trace.py** for the separate trace and projection
 
 Run **python3 -W error -B drift_even.py** for the three-jump tests with NumPy 2.2.5 and mpmath 1.3.0.
 
+For the minimum number of planes run **OPENBLAS_NUM_THREADS=1 python3 -B -W error rank_one_size.py** with NumPy 2.2.5 and SymPy 1.14.0. This builds exact Gram matrices in dimensions five and six and tests larger projection sums numerically. For the signed Fourier relaxation run **python3 -B -W error drift_signed.py** with NumPy 2.2.5 for grid and interval diagnostics.
+
 For the weighted rank-one examples and kernel collision run **python3 -S -B -W error weighted_faces.py** with Python 3.11 or later. This checks exact rational averages. For the phase equations run **OPENBLAS_NUM_THREADS=1 python3 -B -W error drift_inverse.py** with NumPy 2.2.5 and SciPy 1.15.3. This compares two curvature matrices on a finite approximation.
 
 For the all-dimensional two-plane trace theorem run **python3 -B -W error gram_power.py** with NumPy 2.2.5, SciPy 1.15.3 and SymPy 1.14.0. For the real-jump modes run **OPENBLAS_NUM_THREADS=1 python3 -B -W error drift_modes.py** with NumPy 2.2.5 and SciPy 1.15.3. These are numerical diagnostics.
@@ -250,7 +255,7 @@ lake exe cache get
 bash check-lean.sh
 ```
 
-Each file prints axiom dependencies. The 71 files report 555 statements in total. The scope of these checks is limited.
+Each file prints axiom dependencies. The 73 files report 570 statements in total. The scope of these checks is limited.
 
 | File | Machine-checked part | Main steps outside Lean |
 | --- | --- | --- |
@@ -259,6 +264,7 @@ Each file prints axiom dependencies. The 71 files report 555 statements in total
 | [BlockArea.lean](BlockArea.lean) | Eigenvalue bounds, curvature absorption, mixture and finite Jensen obstruction | Uniform block estimates and the exterior norm construction |
 | [EllipticBarrier.lean](EllipticBarrier.lean) | Matrix repair, mass and balance, trace estimate, tilt threshold algebra, rank-one and transition tests | Orbit averaging, hard-edge limits, smooth construction |
 | [EdgeRoot.lean](EdgeRoot.lean) | Exponential and gamma bounds, angular monotonicity and two determinant identities | Random matrix laws, integration and integer program |
+| [SignedArc.lean](SignedArc.lean) | Three disk tests, reflection estimates and penalty algebra | Periodic estimate, measure duality and exact grid ceiling |
 | [PhaseInverse.lean](PhaseInverse.lean) | Finite contact formula, curvature sign implication and splitting checks | Spectral factorization, inverse theorem, complex analysis and sampling |
 | [LiftModes.lean](LiftModes.lean) | Derivative estimate, split and finite resolvent identities | Integral inverse, sampling, spectral completeness and positivity of actual laws |
 | [Reach.lean](Reach.lean) | Eighth multiplier, finite differences and contradiction margins | Fourier duality, real-line probability, interpolation and grid check |
@@ -304,6 +310,7 @@ Each file prints axiom dependencies. The 71 files report 555 statements in total
 | [ShortRelations.lean](ShortRelations.lean) | Sine and correlation inequalities, attenuations and two-disk estimate | Lattice transfer, finiteness and attainment |
 | [JumpLadder.lean](JumpLadder.lean) | Alias signs and splitting, coefficient signs under the recurrences and Basel bound, finite variance collapse, scale and slope implications | Moment limits, interpolation, uniform positivity, isolation and corner widths |
 | [JumpProgression.lean](JumpProgression.lean) | Scalar peak and derivative tests | Global peak count and compactness argument |
+| [RankOneSize.lean](RankOneSize.lean) | Abstract lower bound for the factored mean, nullity transfer, construction identities | Input factorization and eigenvalue, quotient geometry, common exterior norm |
 | [WeightedFaces.lean](WeightedFaces.lean) | Graph variations, block identities, balancing, convex bounds | Real powers, weight construction, separation and rank conclusions |
 | [GramPower.lean](GramPower.lean) | Real-power tangent bound, finite tensor positivity, diagonal sign, paired trace gap and absorption | Frame normalization, binomial series, derivative representation and geometric conclusions |
 | [Angular.lean](Angular.lean) | Fourier sign induction, scalar mixed sums and limit, projection gap and polynomial sign | Frame normalization, Fourier expansion, variations and symbolic simplification |
