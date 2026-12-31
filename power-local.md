@@ -1,5 +1,8 @@
 # The lower threshold is locally sharp for every direction
 
+> **Later result.** The [complete power classification](power-signs.md) addresses the remaining trace question in four dimensions. Statements of open cases below describe this earlier stage.
+
+
 For two very close planes in four dimensions, how much information about the difference between them survives the scalar atomic test? Throughout the undecided lower interval of powers, **every sufficiently close pair passes**. At the endpoint the usual quadratic bound fails. There is a sharp quartic bound instead, and only finitely many planes can lose the quadratic bound. This includes pairs unrelated by a diagonal stretch.
 
 ## 1. Statement

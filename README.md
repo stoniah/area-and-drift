@@ -24,13 +24,11 @@ Two independent lines of research with proofs, exact arithmetic checks and parti
 
 Take all coordinate minors of a frame, then measure that list with an $\ell_p$ norm. [De Rosa and Tione, Remark 6.4](https://arxiv.org/pdf/2011.09922#page=26) raised a rank question for higher dimensions and described numerical evidence for a stronger property in dimension four. Here are the obstructions and the ranges we can prove.
 
-**An exact answer for projection in four dimensions.** The [projection theorem](power-window.md) gives the full range of powers for which every two-plane admits an area-decreasing projection on parallelograms. It is $p_0\le p\le4$, where $2^{1-p_0/2}=2p_0-1$ and $p_0$ is about 1.16728. Outside that interval even the atomic condition fails. At power six, alternating two projections with rational coefficients increases area on each round trip. Inside the interval, the projection property alone leaves the full atomic condition open at some powers.
+**[Proposed complete classification for two-planes in four dimensions](power-signs.md).** Averaging first variations of different planes gives rank greater than two exactly in the range $p_0\le p\le4$, where $2^{1-p_0/2}=2p_0-1$ and $p_0$ is about 1.16728. The atomic, exposed and scalar atomic conditions all have that range. The uniform scalar and quadratic exposed conditions hold exactly for $p_0<p\le2$. This gives an explicit family for [Question 11.6](https://arxiv.org/pdf/2607.22782v1#page=46). The arbitrary-dimensional problem remains open here.
 
-**The [trace theorem](power-trace.md) gives more in four dimensions.** The scalar atomic condition holds for $7/5\le p\le4$. On this range averaging the normalized first variations of different planes always increases rank above two. The uniform scalar condition holds on $[7/5,2]$. Whether the global condition holds throughout the interval from $p_0$ to $7/5$ remains unresolved here.
+**Why the lower endpoint matters.** The [local estimate](power-local.md) shows that the gap between two planes can be as small as a constant times the fourth power of the distance at $p_0$. Only finitely many planes admit this degeneracy. Combining local control with the new global strict inequality gives a sharp global fourth-power estimate.
 
-**How can the global test fail in the gap?** The [local estimate](power-local.md) rules out all sufficiently close pairs. At the endpoint the gap can be as small as a constant times the fourth power of the distance. Only finitely many planes admit this degeneracy. A separate [diagonal orbit argument](power-orbit.md) covers any two distinct planes obtained from one another by stretching the coordinate axes by positive factors, however far apart. A remaining obstruction would have to involve separated planes outside those orbits.
-
-**Can the products change in different proportions?** Yes. For distinct planes whose corresponding signed areas have no strict sign disagreement after orientation, the [orthant theorem](power-orthant.md) gives the complete trace threshold $p_0\le p\le4$. It combines the [midpoint reduction](power-center.md), a hand proof near the limiting equality and a finite integer comparison with rational replay. If the lower gap hides a counterexample, the two planes must have both a sign agreement and a sign disagreement among nonzero corresponding minors.
+**How to check the proof.** Start with [the projection theorem](power-window.md) for necessity and [the trace theorem](power-trace.md) for sufficiency on $[7/5,4]$. In the remaining interval the [midpoint reduction](power-center.md) and [orthant theorem](power-orthant.md) handle compatible signs. The [last step](power-signs.md) treats all other signs by separating the contributions of three complementary pairs of coordinates. Both sign arguments include finite integer comparisons with rational replays. The [diagonal orbit argument](power-orbit.md) is a separate special case. Earlier notes describe the gaps at the time of writing.
 
 **Prior work on this family.** [De Rosa, Firester and Tsiamis, Theorem 1.2 and Remark 2](https://arxiv.org/pdf/2609.20459v2#page=3) proved the uniform scalar condition on a one-sided interval up to two in all dimensions and already disproved the scalar condition for every $p>4$. Their example also yields an expanding projection for every such power by [a short additional calculation in section 8](power-window.md), hence failure of the atomic condition. We missed this comparison in the first version of the projection note.
 
@@ -83,6 +81,7 @@ The same constant is sharp for both denominators. Examples include balanced dire
 * [How many edges does this take?](drift-local.md) For the operator norm, the optimal deficit with $E$ available directed edges has order $1/(E+1)$. A network reaching the best dimension rate must be dense. The proof recovers the step law at individual vertices in weighted mean and shows that vertex phases approach the uniform distribution.
 * [Why eigenvalues can miss the effect](drift-mixing.md) shows that the whole limiting region survives even if a doubly stochastic transition matrix becomes exactly uniform after finitely many steps. All its nontrivial eigenvalues are then zero. Normalization of the Laplacian is essential. [A polynomial estimate](drift-filter.md) improves the dependence on the number of steps and identifies the best order within a scalar approximation problem.
 * [What does a fixed mixing deadline cost?](drift-causal.md) If the chain must forget its starting state in $r$ steps, the shortfall from the best possible ratio lies between $c r^{-2\kappa/(2+\kappa)}$ and $C r^{-1/101}$ with $\kappa=1/2+\arcsin(\Gamma)/\pi$. The lower exponent is about 0.529. The correct rate is open. The proof also attains the exact height with a nonnegative real jump satisfying all real-frequency tests. Every such optimum has infinite mean.
+* [What does it cost to forbid backward jumps?](drift-tails.md) With either sign available an optimal real jump can be bounded by $2\pi$. Every nonnegative optimizer has a heavy tail at every scale. The bound also applies to nearly optimal laws, with an allowance for the shortfall and for the probability of a negative jump.
 * [The interval certificate](drift-checks.md) and [independent arithmetic implementation](drift-audit2.md) explain the computer-assisted enclosure and the comparison with rate-normalized generator spectra.
 
 ### Which angles and Fourier tests matter at maximum rotation?
@@ -175,7 +174,7 @@ Run **python3 -W error -B power_trace.py** for the separate trace and projection
 
 Run **python3 -W error -B drift_even.py** for the three-jump tests with NumPy 2.2.5 and mpmath 1.3.0.
 
-The first seven commands use the standard library. They verify the long positive interval, residue bounds, renewal estimate, smaller support witness, exact-mixing comparisons and the geometric subdivision. The last of these includes both implementations of the box comparison. The remaining programs are diagnostics with NumPy 2.2.5. The shrinking-chart check also uses SymPy 1.14.0. Their numerical samples do not certify the universal geometric bounds or the topology of the optimal support.
+The first nine commands use the standard library. They verify the long positive interval, residue bounds, renewal estimate, smaller support witness, exact-mixing comparisons and the geometric subdivision. The two geometric checks each include an integer comparison and a rational replay. The real jump check uses the contact test above and the full network certificate. The remaining programs are diagnostics with NumPy 2.2.5. The shrinking-chart check also uses SymPy 1.14.0. Their numerical samples do not certify the universal geometric bounds or the topology of the optimal support.
 
 ~~~sh
 python3 -S -W error -B drift_bluestein.py
@@ -185,6 +184,8 @@ python3 -S -W error -B drift_volterra.py
 python3 -S -W error -B arc_short.py
 python3 -S -W error -B drift_causal.py
 python3 -S -W error -B orthant_recheck.py
+python3 -S -W error -B sign_recheck.py
+python3 -S -W error -B drift_tails.py
 python3 -W error -B tail_check.py
 python3 -W error -B block_check.py
 python3 -W error -B rank_order_check.py
@@ -229,7 +230,7 @@ lake exe cache get
 bash check-lean.sh
 ```
 
-Each file prints axiom dependencies. The 62 files report 473 statements in total. The scope of these checks is limited.
+Each file prints axiom dependencies. The 64 files report 492 statements in total. The scope of these checks is limited.
 
 | File | Machine-checked part | Main steps outside Lean |
 | --- | --- | --- |
@@ -238,6 +239,7 @@ Each file prints axiom dependencies. The 62 files report 473 statements in total
 | [BlockArea.lean](BlockArea.lean) | Eigenvalue bounds, curvature absorption, mixture and finite Jensen obstruction | Uniform block estimates and the exterior norm construction |
 | [EllipticBarrier.lean](EllipticBarrier.lean) | Matrix repair, mass and balance, trace estimate, tilt threshold algebra, rank-one and transition tests | Orbit averaging, hard-edge limits, smooth construction |
 | [EdgeRoot.lean](EdgeRoot.lean) | Exponential and gamma bounds, angular monotonicity and two determinant identities | Random matrix laws, integration and integer program |
+| [FractionalTail.lean](FractionalTail.lean) | Contact-loss, fractional projection and scale comparisons | Integral transform, polynomial positivity, probability and tail bounds |
 | [CausalClock.lean](CausalClock.lean) | Nilpotent phase compression, lens geometry, distortion implications, Fourier signs and clock algebra | Conformal and polynomial estimates, jump construction and asymptotic rates |
 | [VolterraTest.lean](VolterraTest.lean) | Bootstrap and order-seven improvement, exponential and finite sum bounds, overlap and index tests | Numerical enumeration, renewal analysis, localization and the limit measure |
 | [Roughness.lean](Roughness.lean) | Impossibility of simultaneous moment cancellation, finite differences and frequency overlap | Renewal, Fourier localization and boundary arguments |
@@ -279,6 +281,7 @@ Each file prints axiom dependencies. The 62 files report 473 statements in total
 | [ShortRelations.lean](ShortRelations.lean) | Sine and correlation inequalities, attenuations and two-disk estimate | Lattice transfer, finiteness and attainment |
 | [JumpLadder.lean](JumpLadder.lean) | Alias signs and splitting, coefficient signs under the recurrences and Basel bound, finite variance collapse, scale and slope implications | Moment limits, interpolation, uniform positivity, isolation and corner widths |
 | [JumpProgression.lean](JumpProgression.lean) | Scalar peak and derivative tests | Global peak count and compactness argument |
+| [SignTrace.lean](SignTrace.lean) | Three-pair implication, capping, price, monotonicity and factor bounds | Geometric reduction, real powers, integer certificate and replay |
 | [Orthant.lean](Orthant.lean) | Square gain, slope clipping, interval minimization step and final small-region comparison | Real powers, geometric reduction, finite boxes and rational verification |
 | [PowerCenter.lean](PowerCenter.lean) | Midpoint and trace algebra, affine and chord estimates, balancing and sign compensation | Moment interpolation, series and the plane reduction |
 | [PowerOrbit.lean](PowerOrbit.lean) | Balancing, numerical margins and the trace implication from the scalar estimate | Orbit reduction and hyperbolic estimates |

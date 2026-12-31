@@ -1,5 +1,8 @@
 # Exactly which powers admit area-decreasing projections in four dimensions?
 
+> **Later result.** The [complete power classification](power-signs.md) addresses the remaining trace question in four dimensions. Statements of open cases below describe this earlier stage.
+
+
 Take the six signed coordinate areas of a parallelogram in $\mathbb R^4$ and measure their $\ell_p$ norm. For which $1<p<\infty$ can one project onto **each** two-plane by a linear map without increasing this area?
 
 **Answer.** Precisely

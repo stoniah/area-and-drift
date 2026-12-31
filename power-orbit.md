@@ -1,5 +1,8 @@
 # Sharp trace threshold along the positive diagonal orbits
 
+> **Later result.** The [complete power classification](power-signs.md) addresses the remaining trace question in four dimensions. Statements of open cases below describe this earlier stage.
+
+
 Numerical minimization of the four-dimensional scalar trace ratio points repeatedly to the same pair of nearby planes. Their coordinates differ only by a positive diagonal change of basis in the ambient space. Here is a result on exactly that class. It reaches the lower endpoint missed by the [general estimate](power-trace.md).
 
 For two distinct planes in four dimensions, assume that one is obtained from the other by a positive diagonal transformation. Then the coordinate $p$-area has **strictly positive scalar atomic gap for every such pair** precisely for

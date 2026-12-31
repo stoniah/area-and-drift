@@ -1,5 +1,8 @@
 # The complete trace threshold when the signed minors agree in sign
 
+> **Later result.** The [complete power classification](power-signs.md) addresses the remaining trace question in four dimensions. Statements of open cases below describe this earlier stage.
+
+
 Measure a parallelogram in four dimensions by the $\ell_p$ norm of its six coordinate areas. Take two planes that can be oriented so that no coordinate area is strictly positive on one and strictly negative on the other. The magnitudes can change arbitrarily. In particular there is no assumption of a common diagonal orbit, comparable aspect ratios or small displacement.
 
 **Proposed theorem.** For $1<p<\infty$ the scalar trace inequality

@@ -1,5 +1,8 @@
 # The scalar atomic condition for an interval of powers
 
+> **Later result.** The [complete power classification](power-signs.md) addresses the remaining trace question in four dimensions. Statements of open cases below describe this earlier stage.
+
+
 If a parallelogram is measured by the $p$-norm of its six coordinate areas, averaging first variations over several planes in four dimensions cannot imitate the rank of a single plane for
 $$
  \boxed{7/5\le p\le4}.

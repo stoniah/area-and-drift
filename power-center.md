@@ -1,5 +1,8 @@
 # Which changes of shape still pass the two-plane trace test?
 
+> **Later result.** The [complete power classification](power-signs.md) addresses the remaining trace question in four dimensions. Statements of open cases below describe this earlier stage.
+
+
 Two planes are described by their six signed coordinate areas. The [orbit theorem](power-orbit.md) covers the case where a diagonal stretch carries one plane to the other. Such a stretch preserves the ratios between the three complementary products. Here those ratios can change.
 
 Use $p$-unit representatives, with $p_0\le p\le7/5$ and $2^{1-p_0/2}=2p_0-1$. Suppose the signs of corresponding entries agree wherever both are nonzero. We give two partial results for the [scalar atomic inequality](power-trace.md).
