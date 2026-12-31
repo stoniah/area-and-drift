@@ -26,6 +26,10 @@ Take all coordinate minors of a frame, then measure that list with an $\ell_p$ n
 
 **[Proposed complete classification for two-planes in four dimensions](power-signs.md).** Averaging first variations of different planes gives rank greater than two exactly in the range $p_0\le p\le4$, where $2^{1-p_0/2}=2p_0-1$ and $p_0$ is about 1.16728. The atomic, exposed and scalar atomic conditions all have that range. The uniform scalar and quadratic exposed conditions hold exactly for $p_0<p\le2$. This gives an explicit family for [Question 11.6](https://arxiv.org/pdf/2607.22782v1#page=46). The arbitrary-dimensional problem remains open here.
 
+**[What changes with dimension?](angular.md)** For two-planes, a linear projection strictly reducing the area of every other plane exists in every ambient dimension throughout $2\le p\le4$. Balancing the row directions removes the only negative harmonic of the sine kernel in this range. At the other end, $1<p\le1.241195$ fails both projection and atomic rigidity in sufficiently high dimension. The example uses weighted polygons. In particular $p=6/5$ works in four dimensions and fails in large dimensions. The positive projection proof alone gives no classification of atomic rigidity in these larger spaces.
+
+**[What if a mixture looks almost like a single plane?](recovery.md)** In four dimensions the third singular value of the average response bounds the spread of the planes with a sharp exponent. At $p_0$ it can take a fourth root to recover the spread. Below $p_0$ even an atomless mixture can give exactly the same response as a single plane.
+
 **Why the lower endpoint matters.** The [local estimate](power-local.md) shows that the gap between two planes can be as small as a constant times the fourth power of the distance at $p_0$. Only finitely many planes admit this degeneracy. Combining local control with the new global strict inequality gives a sharp global fourth-power estimate.
 
 **How to check the proof.** Start with [the projection theorem](power-window.md) for necessity and [the trace theorem](power-trace.md) for sufficiency on $[7/5,4]$. In the remaining interval the [midpoint reduction](power-center.md) and [orthant theorem](power-orthant.md) handle compatible signs. The [last step](power-signs.md) treats all other signs by separating the contributions of three complementary pairs of coordinates. Both sign arguments include finite integer comparisons with rational replays. The [diagonal orbit argument](power-orbit.md) is a separate special case. Earlier notes describe the gaps at the time of writing.
@@ -82,6 +86,7 @@ The same constant is sharp for both denominators. Examples include balanced dire
 * [Why eigenvalues can miss the effect](drift-mixing.md) shows that the whole limiting region survives even if a doubly stochastic transition matrix becomes exactly uniform after finitely many steps. All its nontrivial eigenvalues are then zero. Normalization of the Laplacian is essential. [A polynomial estimate](drift-filter.md) improves the dependence on the number of steps and identifies the best order within a scalar approximation problem.
 * [What does a fixed mixing deadline cost?](drift-causal.md) If the chain must forget its starting state in $r$ steps, the shortfall from the best possible ratio lies between $c r^{-2\kappa/(2+\kappa)}$ and $C r^{-1/101}$ with $\kappa=1/2+\arcsin(\Gamma)/\pi$. The lower exponent is about 0.529. The correct rate is open. The proof also attains the exact height with a nonnegative real jump satisfying all real-frequency tests. Every such optimum has infinite mean.
 * [What does it cost to forbid backward jumps?](drift-tails.md) With either sign available an optimal real jump can be bounded by $2\pi$. Every nonnegative optimizer has a heavy tail at every scale. The bound also applies to nearly optimal laws, with an allowance for the shortfall and for the probability of a negative jump.
+* [Can the jumps be kept short in both directions?](drift-reach.md) The smallest symmetric bound on the magnitude of an optimal real jump lies strictly above $3\pi/2$ and at most $2\pi$. Five Fourier contacts certify a lower bound even for nearly optimal laws with rare large jumps.
 * [The interval certificate](drift-checks.md) and [independent arithmetic implementation](drift-audit2.md) explain the computer-assisted enclosure and the comparison with rate-normalized generator spectra.
 
 ### Which angles and Fourier tests matter at maximum rotation?
@@ -174,7 +179,9 @@ Run **python3 -W error -B power_trace.py** for the separate trace and projection
 
 Run **python3 -W error -B drift_even.py** for the three-jump tests with NumPy 2.2.5 and mpmath 1.3.0.
 
-The first nine commands use the standard library. They verify the long positive interval, residue bounds, renewal estimate, smaller support witness, exact-mixing comparisons and the geometric subdivision. The two geometric checks each include an integer comparison and a rational replay. The real jump check uses the contact test above and the full network certificate. The remaining programs are diagnostics with NumPy 2.2.5. The shrinking-chart check also uses SymPy 1.14.0. Their numerical samples do not certify the universal geometric bounds or the topology of the optimal support.
+For the arbitrary-dimensional projection theorem run **python3 -B -W error angular.py**. It checks the polynomial signs by exact arithmetic and runs separate numerical checks. For the inverse estimates run **python3 -B -W error recovery.py**. Together these use NumPy 2.2.5, SciPy 1.15.3, SymPy 1.14.0 and mpmath 1.3.0.
+
+The first ten commands use the standard library. They verify the long positive interval, residue bounds, renewal estimate, smaller support witness, exact-mixing comparisons and the geometric subdivision. The two geometric checks each include an integer comparison and a rational replay. The two real jump checks use the contact test above and the full network certificate. The remaining programs are diagnostics with NumPy 2.2.5. The shrinking-chart check also uses SymPy 1.14.0. Their numerical samples do not certify the universal geometric bounds or the topology of the optimal support.
 
 ~~~sh
 python3 -S -W error -B drift_bluestein.py
@@ -186,6 +193,7 @@ python3 -S -W error -B drift_causal.py
 python3 -S -W error -B orthant_recheck.py
 python3 -S -W error -B sign_recheck.py
 python3 -S -W error -B drift_tails.py
+python3 -S -W error -B drift_reach.py
 python3 -W error -B tail_check.py
 python3 -W error -B block_check.py
 python3 -W error -B rank_order_check.py
@@ -230,7 +238,7 @@ lake exe cache get
 bash check-lean.sh
 ```
 
-Each file prints axiom dependencies. The 64 files report 492 statements in total. The scope of these checks is limited.
+Each file prints axiom dependencies. The 67 files report 513 statements in total. The scope of these checks is limited.
 
 | File | Machine-checked part | Main steps outside Lean |
 | --- | --- | --- |
@@ -239,6 +247,7 @@ Each file prints axiom dependencies. The 64 files report 492 statements in total
 | [BlockArea.lean](BlockArea.lean) | Eigenvalue bounds, curvature absorption, mixture and finite Jensen obstruction | Uniform block estimates and the exterior norm construction |
 | [EllipticBarrier.lean](EllipticBarrier.lean) | Matrix repair, mass and balance, trace estimate, tilt threshold algebra, rank-one and transition tests | Orbit averaging, hard-edge limits, smooth construction |
 | [EdgeRoot.lean](EdgeRoot.lean) | Exponential and gamma bounds, angular monotonicity and two determinant identities | Random matrix laws, integration and integer program |
+| [Reach.lean](Reach.lean) | Eighth multiplier, finite differences and contradiction margins | Fourier duality, real-line probability, interpolation and grid check |
 | [FractionalTail.lean](FractionalTail.lean) | Contact-loss, fractional projection and scale comparisons | Integral transform, polynomial positivity, probability and tail bounds |
 | [CausalClock.lean](CausalClock.lean) | Nilpotent phase compression, lens geometry, distortion implications, Fourier signs and clock algebra | Conformal and polynomial estimates, jump construction and asymptotic rates |
 | [VolterraTest.lean](VolterraTest.lean) | Bootstrap and order-seven improvement, exponential and finite sum bounds, overlap and index tests | Numerical enumeration, renewal analysis, localization and the limit measure |
@@ -281,6 +290,8 @@ Each file prints axiom dependencies. The 64 files report 492 statements in total
 | [ShortRelations.lean](ShortRelations.lean) | Sine and correlation inequalities, attenuations and two-disk estimate | Lattice transfer, finiteness and attainment |
 | [JumpLadder.lean](JumpLadder.lean) | Alias signs and splitting, coefficient signs under the recurrences and Basel bound, finite variance collapse, scale and slope implications | Moment limits, interpolation, uniform positivity, isolation and corner widths |
 | [JumpProgression.lean](JumpProgression.lean) | Scalar peak and derivative tests | Global peak count and compactness argument |
+| [Angular.lean](Angular.lean) | Fourier sign induction, scalar mixed sums and limit, projection gap and polynomial sign | Frame normalization, Fourier expansion, variations and symbolic simplification |
+| [Recovery.lean](Recovery.lean) | Finite dispersion and inverse implications, folded blocks and scalar collision algebra | Singular values, stability of kernel and planes, hyperbolic functions and asymptotics |
 | [SignTrace.lean](SignTrace.lean) | Three-pair implication, capping, price, monotonicity and factor bounds | Geometric reduction, real powers, integer certificate and replay |
 | [Orthant.lean](Orthant.lean) | Square gain, slope clipping, interval minimization step and final small-region comparison | Real powers, geometric reduction, finite boxes and rational verification |
 | [PowerCenter.lean](PowerCenter.lean) | Midpoint and trace algebra, affine and chord estimates, balancing and sign compensation | Moment interpolation, series and the plane reduction |
