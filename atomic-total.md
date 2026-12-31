@@ -1,6 +1,6 @@
 # Total convexity alone can leave a flat family of planes
 
-**A negative answer to Question 11.4 as written.** For every $1\le k<n$ there is a totally convex norm of class $C^1$ away from the origin on the entire space $\Lambda^k\mathbb R^n$ whose induced area fails the atomic condition AC and hence the exposed condition EC. The key distinction is between differentiability and **strict** convexity. This example has flat faces. The strengthened question adding strict convexity remains separate.
+**A negative answer to Question 11.4 as written.** For every $1\le k<n$ there is a totally convex norm of class $C^1$ away from the origin on the entire space $\Lambda^k\mathbb R^n$ whose induced area fails the atomic condition AC and hence the exposed condition EC. This example has flat faces. A [separate construction](strict-four.md) treats smooth strongly convex norms.
 
 See [Jakimiuk, Kolasiński and Leśniak (JKL), Definitions 8.24 and 4.3, Question 11.4, v1](https://arxiv.org/pdf/2607.22782v1#page=46). For $k=1$ the obstruction is elementary. The construction below includes intermediate dimensions such as two-planes in four-space. It uses the axisymmetric family studied by [De Rosa, Firester and Tsiamis (DFT), Theorem 1.3 and §4.2](https://arxiv.org/pdf/2609.20459v2#page=31). Their theorem concerns the uniform scalar condition for twice differentiable absolute norms. Here the flat example and the distinction for $C^1$ norms concern AC itself.
 
@@ -67,4 +67,4 @@ On $C\cup\{0\}$ prescribe value one and gradients $g_x$ on $C$, and value $1/2$ 
 
 Thus AC forces the existence of such an extension. Indeed JKL 4.7 gives injectivity of the kernel map. The canonical projection at a plane is stationary for its own determinant objective, and a global maximizing plane gives a projection with the same kernel by first variation. Injectivity forces coincidence. To see the stationarity directly, with $P_T$ the canonical projection, the relative derivative of its determinant on the moving plane equals $\operatorname{tr}(P_TL)$, which is exactly the relative derivative of the area. Section 2 shows the converse fails for a differentiable norm with flat faces.
 
-**Status.** Hand proof. The literal counterexample is elementary and relies on a missing strictness hypothesis. The strictly convex version for general non-axisymmetric norms is not settled by it. The [quadratic area classification](atomic-spectrum.md) is a separate positive result.
+**Status.** Hand proof. The literal counterexample is elementary and relies on a missing strictness hypothesis. The [three-plane construction](strict-three.md) handles strict convexity for general non-axisymmetric norms. The [quadratic area classification](atomic-spectrum.md) is a separate positive result.

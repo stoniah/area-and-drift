@@ -6,7 +6,7 @@
 2. Every plane has a linear projection that strictly decreases the area of each nonzero simple vector spanning a different plane.
 3. The area is the restriction of **some strictly convex norm**, continuously differentiable off zero on the full exterior space, with simple gradients on simple inputs.
 
-In the language of [Jakimiuk, Kolasiński and Leśniak (JKL), 8.24–25](https://arxiv.org/pdf/2607.22782v1#page=34), the last norm is totally convex. The result gives a necessary condition for AC by JKL 4.7. Sufficiency for AC in this generality remains unresolved here. The norm in item 3 need not be a preassigned ambient norm.
+In the language of [Jakimiuk, Kolasiński and Leśniak (JKL), 8.24–25](https://arxiv.org/pdf/2607.22782v1#page=34), the last norm is totally convex. The result gives a necessary condition for AC by JKL 4.7. The [smooth counterexample](strict-four.md) proves that the condition is insufficient for AC even with positive curvature. The norm in item 3 need not be a preassigned ambient norm.
 
 ## Proof
 

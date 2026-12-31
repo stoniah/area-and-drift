@@ -8,6 +8,14 @@ Two independent lines of research with proofs, exact arithmetic checks and parti
 
 [Quadratic area and projections](area.md) gives a four-dimensional spectral criterion for projecting onto each plane without increasing the area of parallelograms. Applied to the classical Busemann–Straus example it gives the exact threshold $\varepsilon=1$. Contracting a prescribed norm on *every* exterior vector is a stronger requirement.
 
+### Does strict area decrease guarantee the atomic condition?
+
+**No, even with smooth positive curvature.** The atomic condition asks whether an average of first-variation matrices can have rank at most the plane dimension without being concentrated on one plane. In the [four-plane construction](strict-four.md) every plane has a projection that strictly shrinks the area of all other planes. Yet four planes give exactly the first variation of a fifth after normalization. The norm is smooth off zero, its square has positive definite Hessian there, and every nonzero simple vector has a simple norming gradient. This gives a proposed negative answer to [Question 11.4](https://arxiv.org/pdf/2607.22782v1#page=46) that survives imposing strict convexity.
+
+**[Three planes suffice](strict-three.md)** for an average of rank exactly two. This failure persists under small changes of the area in four dimensions. Two planes cannot do it under strict projection decrease. The three-plane construction extends to every dimension and codimension at least two. This is a different failure from the quadratic example above, where the average rank actually drops below the plane dimension.
+
+**How can one verify all projections?** The [horizontal Hessian criterion](horizontal.md) tests locally Lipschitz first derivatives using a matrix of second derivatives at almost every plane. In the [smooth, nondegenerate case](horizontal-smooth.md) even a nonzero determinant suffices and gives a smooth strongly convex totally convex extension. At lower regularity [one area can have arbitrarily small clusters](strict-cusp.md) violating the rank condition despite strict projections and every Hölder exponent below one for its gradient.
+
 ### Do ordinary power norms of the coordinate areas work?
 
 Take all coordinate minors of a frame, then measure that list with an $\ell_p$ norm. [De Rosa and Tione, Remark 6.4](https://arxiv.org/pdf/2011.09922#page=26) raised a rank question for higher dimensions and described numerical evidence for a stronger property in dimension four. Here are the obstructions and the ranges we can prove.
@@ -35,7 +43,7 @@ Take all coordinate minors of a frame, then measure that list with an $\ell_p$ n
 
 * [Can the projections come from one area?](atomic-switching.md) For a continuous assignment of projections, a spectral test on finite products determines whether any common norm contracts their exterior actions. Every such norm induces the same area up to scale. Including partial shrinkages gives the non-strict scalar trace test.
 * [The exact classification](atomic-spectrum.md) reduces a test over all distributions of planes to an eigenvalue inequality on every four-dimensional subspace. For positive quadratic two-areas, the atomic, exposed and scalar atomic conditions coincide. The **strict** spectral inequality characterizes both uniform scalar positivity and the quadratic exposed condition. This addresses a subclass of Questions 11.2 and 11.6.
-* [A smooth example with flat faces](atomic-total.md) gives a negative answer to Question 11.4 **as written** in v1. A totally convex norm can have the same supporting functional along a family of planes. The stronger question adding strict convexity remains open here in general.
+* [A differentiable example with flat faces](atomic-total.md) gives the elementary obstruction in Question 11.4. A totally convex norm can have the same supporting functional along a family of planes.
 * [Strictly decreasing projections](strict-support.md) characterize when **some** strictly convex, totally convex extension exists. This separates the area of actual parallelograms and higher-dimensional parallelotopes from the choice of a norm on arbitrary exterior vectors.
 * [The Lewis-position theorem](lewis.md) gives a positive class in every dimension. Fit the largest ellipsoid with a fixed mean power of finitely many measured radii. For every $1<p<\infty$ the area satisfies the scalar atomic condition, and a change of coordinates gives a sharp lower estimate. A spanning test determines exactly when the original planes have uniform quadratic separation.
 * [The normal form for triples](atomic-normal.md) describes all quadratic rank-one averages of three equally weighted two-planes in four dimensions. A whole open set of metrics has such a triple. The proof explains why a direct test of the nine rank equations must lose a dimension. A nonquadratic perturbation restores that dimension and gives persistence under small $C^1$ changes.
@@ -92,6 +100,10 @@ The result accounts for the shift between the sampled integer frequencies and th
 
 **There is no upper bound on the number of lengths needed.** For every integer $n\ge2$, infinitely many exit-rate caps near one half have [exactly $n$ jump lengths in the unique optimum](drift-ladders.md). Even a small change of cap [forces more lengths](drift-lock.md). This is a result about the limiting efficiency problem. Whether a single cap strictly between one half and one forces infinitely many lengths remains open here.
 
+**Near cap one there is an exact formula.** At $M=\cos^N(\pi/(2N))$, $N\ge3$, the [unique optimal law](drift-chebyshev.md) uses exactly $N-1$ lengths. The efficiency is $\cot(\pi/(2N))/N$. The mass for a prescribed consecutive list is classical. Our hand argument uses interpolation to compare efficiency across all real lengths. This gives a [quadratic loss near one](drift-endpoint.md) and [isolated support sizes](drift-grid-lock.md).
+
+**A separate question asks how much mass can fit on at most $n$ positive lengths.** Through six, [skipping lengths cannot improve the consecutive construction](drift-sparse.md), using external lonely runner classifications and an exact rational certificate. For every fixed $n$, [the maximum is attained and algebraic](drift-finite-search.md). A short-relation bound reduces all optimizers up to scale to finitely many integer lists. The algorithm is finite, but its bounds are large. The seven-length optimum remains unresolved here.
+
 **What determines the extra jumps?** Near the threshold two main lengths carry almost all the weight, yet their Fourier contributions can reinforce one another too much. A [sixth-order loss formula](drift-satellites.md) determines the first cost of correcting the peaks and the limiting positions and weights after folding about the center. A [slope formula](drift-corners.md) quantifies the corners at the exact grid solutions. Neither argument uses the numerical enclosure for the maximum height.
 
 ### Why four colors and five colors differ
@@ -134,6 +146,15 @@ Run **python3 -W error -B power_trace.py** for the separate trace and projection
 
 Run **python3 -W error -B drift_even.py** for the three-jump tests with NumPy 2.2.5 and mpmath 1.3.0.
 
+The following commands check the new geometric identities with SymPy 1.14.0, the sparse certificate and relation cutoffs with the standard library, and the contact and quadrature diagnostics with NumPy 2.2.5 and mpmath 1.3.0. The certificate is a table of integer proof witnesses. Its regeneration is optional and uses SciPy 1.15.3 as described in [the sparse proof](drift-sparse.md).
+
+~~~sh
+python3 -W error -B strict_check.py
+python3 -S -W error -B sparse_verify.py
+python3 -S -W error -B relation_bounds.py
+python3 -W error -B drift_chebyshev.py
+~~~
+
 The grid system, alias comparisons, polynomial root tests and local geometry calculations can be run with the following commands. Use mpmath 1.3.0 and NumPy 2.2.5. The optional final optimization also uses SciPy 1.15.3. Floating-point searches are diagnostics.
 
 ~~~sh
@@ -157,7 +178,7 @@ lake exe cache get
 bash check-lean.sh
 ```
 
-Each file prints axiom dependencies. The forty-one files report 287 statements in total. The scope of these checks is limited.
+Each file prints axiom dependencies. The forty-six files report 335 statements in total. The scope of these checks is limited.
 
 | File | Machine-checked part | Main steps outside Lean |
 | --- | --- | --- |
@@ -187,6 +208,11 @@ Each file prints axiom dependencies. The forty-one files report 287 statements i
 | [PowerTrace.lean](PowerTrace.lean) | Scalar reduction, rational inequalities and signed group bound given block estimates | Trace identity, real powers, derivation of the block estimates and geometric consequences |
 | [EvenJump.lean](EvenJump.lean) | The trigonometric inequality in section 3 and exact equality set on the whole half-line | Peak analysis, application to measures, corners, interlacing and isolation |
 | [RankPhase.lean](RankPhase.lean) | Support exclusion, phase inequality for unequal multipliers and single-pattern curvature step | Duality, torus reduction, remaining phase cases and uniform gap |
+| [Horizontal.lean](Horizontal.lean) | Matrix differentiation identities, horizontal tests, trace and support estimates | Local to global argument, regularity, smooth extension |
+| [FourPlanes.lean](FourPlanes.lean) | Simple support determinant, radial root, four projections, patch bounds and Schur derivative terms | Full Hessian estimates, global area, perturbation and dimension extension |
+| [ChebJump.lean](ChebJump.lean) | Trigonometric and hyperbolic signs, reflection and alias estimates | Interpolation remainder, contour integral, uniqueness and isolation |
+| [SparseJump.lean](SparseJump.lean) | Weighted certificate implication, tent and packing algebra | Classification, particular rational witnesses and limiting argument |
+| [ShortRelations.lean](ShortRelations.lean) | Sine and correlation inequalities, attenuations and two-disk estimate | Lattice transfer, finiteness and attainment |
 | [JumpLadder.lean](JumpLadder.lean) | Alias signs and splitting, coefficient signs under the recurrences and Basel bound, finite variance collapse, scale and slope implications | Moment limits, interpolation, uniform positivity, isolation and corner widths |
 | [JumpProgression.lean](JumpProgression.lean) | Scalar peak and derivative tests | Global peak count and compactness argument |
 | [PowerOrbit.lean](PowerOrbit.lean) | Balancing, numerical margins and the trace implication from the scalar estimate | Orbit reduction and hyperbolic estimates |
