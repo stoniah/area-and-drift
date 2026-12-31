@@ -86,7 +86,9 @@ The [optimal support](drift-parity.md) contains more than 91 percent of the posi
 
 **How complicated is the optimal density?** [One analytic formula on the whole open interval is impossible](drift-knots.md). There must be at least two interior points where real analyticity fails. If the support is connected with an irrational endpoint in units of $\pi$, there are infinitely many. A description by finitely many analytic pieces extending through their endpoints would need at least five internal derivative jumps at the same odd order. This comes from studying the high Fourier orders where the disk constraints are strict. A [separate boundary estimate](drift-defect.md) shows that the remainder in the uniqueness argument is an atomless positive measure, zero for any optimizer of bounded variation.
 
-**Can we say where it loses smoothness?** [A conditional location theorem](drift-interlace.md) gives at least four specific interior points. Take the last angle in the support, repeatedly add that angle and fold the result back to $[0,\pi]$ by reflection. The second through fifth such points must be singular if the dual inequality is an equality throughout the support interval. Connected support suffices. The same condition is equivalent to an interpolation formula which forces the zeros of two analytic functions to interlace the unused frequency orders, after accounting for the required integer zeros and finitely many exceptions. Whether this condition holds remains open here.
+**Can we say where it loses smoothness?** [A conditional location theorem](drift-interlace.md) gives at least four specific interior points. Take the last angle in the support, repeatedly add that angle and fold the result back to $[0,\pi]$ by reflection. The second through fifth such points must be singular if the dual inequality is an equality throughout the support interval. Connected support suffices. The same condition is equivalent to an interpolation formula which forces the zeros of two analytic functions to interlace the unused frequency orders, after accounting for the required integer zeros. Whether this condition holds remains open here.
+
+**Which frequency tests have room to spare?** The [first three strict inequalities](drift-residues.md) occur at orders **3, 5 and 7**. The others through 7 are equalities. This holds without a support assumption. A sign estimate at every frequency sharpens the preceding conditional result. Under the same dual contact hypothesis there are no exceptions to interlacing, and the density cannot be twice continuously differentiable near the indicated points. A finite description by smooth pieces extending through their endpoints would require actual corners there.
 
 ### How much dissipation must accompany rotation?
 
@@ -164,11 +166,12 @@ Run **python3 -W error -B power_trace.py** for the separate trace and projection
 
 Run **python3 -W error -B drift_even.py** for the three-jump tests with NumPy 2.2.5 and mpmath 1.3.0.
 
-For the parity argument the first two commands below check the long positive interval and the third verifies the smaller witness used in the alternative uniqueness proof. These three use only the standard library. The remaining programs are diagnostics with NumPy 2.2.5. The shrinking-chart check also uses SymPy 1.14.0. Their numerical samples do not certify the universal geometric bounds or the topology of the optimal support.
+For the parity argument the first two commands below check the long positive interval, the third checks the residue signs and the fourth verifies the smaller witness used in the alternative uniqueness proof. These four use only the standard library. The remaining programs are diagnostics with NumPy 2.2.5. The shrinking-chart check also uses SymPy 1.14.0. Their numerical samples do not certify the universal geometric bounds or the topology of the optimal support.
 
 ~~~sh
 python3 -S -W error -B drift_bluestein.py
 python3 -S -W error -B drift_arc.py
+python3 -S -W error -B drift_residues.py
 python3 -S -W error -B arc_short.py
 python3 -W error -B tail_check.py
 python3 -W error -B block_check.py
@@ -213,7 +216,7 @@ lake exe cache get
 bash check-lean.sh
 ```
 
-Each file prints axiom dependencies. The 55 files report 423 statements in total. The scope of these checks is limited.
+Each file prints axiom dependencies. The 56 files report 429 statements in total. The scope of these checks is limited.
 
 | File | Machine-checked part | Main steps outside Lean |
 | --- | --- | --- |
@@ -221,6 +224,7 @@ Each file prints axiom dependencies. The 55 files report 423 statements in total
 | [Triple.lean](Triple.lean) | Obstruction for two projections, three scalar implications | Symplectic normal form, rank of the Jacobian and perturbations |
 | [BlockArea.lean](BlockArea.lean) | Eigenvalue bounds, curvature absorption, mixture and finite Jensen obstruction | Uniform block estimates and the exterior norm construction |
 | [EllipticBarrier.lean](EllipticBarrier.lean) | Matrix repair, mass and balance, trace estimate, tilt threshold algebra, rank-one and transition tests | Orbit averaging, hard-edge limits, smooth construction |
+| [ResidueSigns.lean](ResidueSigns.lean) | Envelope argument, finite remainder, low-frequency tests, paired poles, moment sign | Rational certificate, Fourier series and smoothness conclusions |
 | [Interlace.lean](Interlace.lean) | Signed kernel, moment division and propagation of a finite cosine bound | Critical sampling, infinite series and singularity transfer |
 | [BarrierSplit.lean](BarrierSplit.lean) | Group weights, strict margins, finite recombination and trace gap | Orbit averages, convex separation, smooth realization and lift |
 | [KnotCount.lean](KnotCount.lean) | Consecutive zeros, translated blocks and counting | Analytic localization, periodic reduction and dual averaging |
