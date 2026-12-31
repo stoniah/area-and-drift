@@ -6,6 +6,8 @@ Two independent lines of research with proofs, exact arithmetic checks and parti
 
 **Three suffice, and two cannot.** In four dimensions the [three normalized first variations](atomic-three.md) are rank-two projections coming from a single positive definite quadratic area. Their mean is exactly $\operatorname{diag}(2,0,0,0)$. This contradicts the rank inequality asked about in [Question 11.8 of *Geometry of the Atomic Condition*, v1](https://arxiv.org/pdf/2607.22782v1#page=46). The [original four-plane example](atomic.md) gives the setup and the argument extending this to planes of dimension $k$ in dimension $k+2$ for every $k\ge2$.
 
+**[Can any number of dimensions collapse to one?](weighted-faces.md)** Yes, even when area is the square root of a weighted sum of squared coordinate minors. In every dimension and codimension at least two there are strictly positive weights for which the convex hull of responses contains a neighborhood of a rank-one matrix within the trace hyperplane. The construction enlarges one off-diagonal entry at a time. The same multipliers of the minors work for all finite powers above one. The mixture may depend on the power.
+
 [Quadratic area and projections](area.md) gives a four-dimensional spectral criterion for projecting onto each plane without increasing the area of parallelograms. Applied to the classical Busemann–Straus example it gives the exact threshold $\varepsilon=1$. Contracting a prescribed norm on *every* exterior vector is a stronger requirement.
 
 ### Does strict area decrease guarantee the atomic condition?
@@ -24,9 +26,11 @@ Two independent lines of research with proofs, exact arithmetic checks and parti
 
 Take all coordinate minors of a frame, then measure that list with an $\ell_p$ norm. [De Rosa and Tione, Remark 6.4](https://arxiv.org/pdf/2011.09922#page=26) raised a rank question for higher dimensions and described numerical evidence for a stronger property in dimension four. Here are the obstructions and the ranges we can prove.
 
-**[Proposed complete classification for two-planes in four dimensions](power-signs.md).** Averaging first variations of different planes gives rank greater than two exactly in the range $p_0\le p\le4$, where $2^{1-p_0/2}=2p_0-1$ and $p_0$ is about 1.16728. The atomic, exposed and scalar atomic conditions all have that range. The uniform scalar and quadratic exposed conditions hold exactly for $p_0<p\le2$. This gives an explicit family for [Question 11.6](https://arxiv.org/pdf/2607.22782v1#page=46). The arbitrary-dimensional problem remains open here.
+**[Proposed complete classification for two-planes in four dimensions](power-signs.md).** Averaging first variations of different planes gives rank greater than two exactly in the range $p_0\le p\le4$, where $2^{1-p_0/2}=2p_0-1$ and $p_0$ is about 1.16728. The atomic, exposed and scalar atomic conditions all have that range. The uniform scalar and quadratic exposed conditions hold exactly for $p_0<p\le2$. This gives an explicit family for [Question 11.6](https://arxiv.org/pdf/2607.22782v1#page=46). The lower endpoint in general dimension remains open here.
 
 **[The upper half of the two-plane problem in all ambient dimensions](gram-power.md).** For $2\le p\le4$ a mixture of distinct planes always gives a response of rank greater than two. The proof gives a strict trace inequality with sharp distance exponent $p$. For coordinate areas in dimension at least four, every $p>4$ fails. The positive result includes products of continuous measurement distributions and characterizes when a quadratic estimate is possible. Its key step is a positive matrix representation for the derivative after a change of basis. The proof is analytical.
+
+**[What if each coordinate area has its own weight?](weighted-faces.md)** Above two a change of weights can preserve the atomic condition only when it amounts to rescaling the original axes. Otherwise three distinct planes have the same first-variation kernel. For dimension or codimension two this gives a classification by the exponent and elementary four-coordinate identities.
 
 **[What changes with dimension below two?](angular.md)** Every $1<p\le1.241195$ fails both projection and atomic rigidity in sufficiently high dimension. The example uses weighted polygons. In particular $p=6/5$ works in four dimensions and fails in large dimensions. The same note gives the shorter proof of the projection estimate used for the sharp exponent above.
 
@@ -90,6 +94,7 @@ The same constant is sharp for both denominators. Examples include balanced dire
 * [What does it cost to forbid backward jumps?](drift-tails.md) With either sign available an optimal real jump can be bounded by $2\pi$. Every nonnegative optimizer has a heavy tail at every scale. The bound also applies to nearly optimal laws, with an allowance for the shortfall and for the probability of a negative jump.
 * [Can the jumps be kept short in both directions?](drift-reach.md) The smallest symmetric bound on the magnitude of an optimal real jump lies strictly above $3\pi/2$ and at most $2\pi$. Five Fourier contacts certify a lower bound even for nearly optimal laws with rare large jumps.
 * [Can the actual jump lengths have different optimal laws?](drift-modes.md) Consecutive slack orders at even distance supply perturbations preserving the disk inequalities. Two extra density assumptions make them probabilities. Under a separate contact hypothesis, a rank-one spectral calculation shows why the odd distances cannot supply independent directions. Unconditional uniqueness of the jump law within one turn is open here.
+* [Can the angle law be reconstructed from the unused tests?](drift-inverse.md) Under full contact there is one unknown zero per even gap. The integral equations for these zeros have a nonsingular derivative on every finite group at the true solution. Full contact and the full set of unused tests are still unknown. Independently of these assumptions, allowing slightly over one turn gives infinitely many optimal jump distributions, even with zero conditional means.
 * [The interval certificate](drift-checks.md) and [independent arithmetic implementation](drift-audit2.md) explain the computer-assisted enclosure and the comparison with rate-normalized generator spectra.
 
 ### Which angles and Fourier tests matter at maximum rotation?
@@ -182,6 +187,8 @@ Run **python3 -W error -B power_trace.py** for the separate trace and projection
 
 Run **python3 -W error -B drift_even.py** for the three-jump tests with NumPy 2.2.5 and mpmath 1.3.0.
 
+For the weighted rank-one examples and kernel collision run **python3 -S -B -W error weighted_faces.py** with Python 3.11 or later. This checks exact rational averages. For the phase equations run **OPENBLAS_NUM_THREADS=1 python3 -B -W error drift_inverse.py** with NumPy 2.2.5 and SciPy 1.15.3. This compares two curvature matrices on a finite approximation.
+
 For the all-dimensional two-plane trace theorem run **python3 -B -W error gram_power.py** with NumPy 2.2.5, SciPy 1.15.3 and SymPy 1.14.0. For the real-jump modes run **OPENBLAS_NUM_THREADS=1 python3 -B -W error drift_modes.py** with NumPy 2.2.5 and SciPy 1.15.3. These are numerical diagnostics.
 
 For the arbitrary-dimensional projection theorem run **python3 -B -W error angular.py**. It checks the polynomial signs by exact arithmetic and runs separate numerical checks. For the inverse estimates run **python3 -B -W error recovery.py**. Together these use NumPy 2.2.5, SciPy 1.15.3, SymPy 1.14.0 and mpmath 1.3.0.
@@ -243,7 +250,7 @@ lake exe cache get
 bash check-lean.sh
 ```
 
-Each file prints axiom dependencies. The 69 files report 530 statements in total. The scope of these checks is limited.
+Each file prints axiom dependencies. The 71 files report 555 statements in total. The scope of these checks is limited.
 
 | File | Machine-checked part | Main steps outside Lean |
 | --- | --- | --- |
@@ -252,6 +259,7 @@ Each file prints axiom dependencies. The 69 files report 530 statements in total
 | [BlockArea.lean](BlockArea.lean) | Eigenvalue bounds, curvature absorption, mixture and finite Jensen obstruction | Uniform block estimates and the exterior norm construction |
 | [EllipticBarrier.lean](EllipticBarrier.lean) | Matrix repair, mass and balance, trace estimate, tilt threshold algebra, rank-one and transition tests | Orbit averaging, hard-edge limits, smooth construction |
 | [EdgeRoot.lean](EdgeRoot.lean) | Exponential and gamma bounds, angular monotonicity and two determinant identities | Random matrix laws, integration and integer program |
+| [PhaseInverse.lean](PhaseInverse.lean) | Finite contact formula, curvature sign implication and splitting checks | Spectral factorization, inverse theorem, complex analysis and sampling |
 | [LiftModes.lean](LiftModes.lean) | Derivative estimate, split and finite resolvent identities | Integral inverse, sampling, spectral completeness and positivity of actual laws |
 | [Reach.lean](Reach.lean) | Eighth multiplier, finite differences and contradiction margins | Fourier duality, real-line probability, interpolation and grid check |
 | [FractionalTail.lean](FractionalTail.lean) | Contact-loss, fractional projection and scale comparisons | Integral transform, polynomial positivity, probability and tail bounds |
@@ -296,6 +304,7 @@ Each file prints axiom dependencies. The 69 files report 530 statements in total
 | [ShortRelations.lean](ShortRelations.lean) | Sine and correlation inequalities, attenuations and two-disk estimate | Lattice transfer, finiteness and attainment |
 | [JumpLadder.lean](JumpLadder.lean) | Alias signs and splitting, coefficient signs under the recurrences and Basel bound, finite variance collapse, scale and slope implications | Moment limits, interpolation, uniform positivity, isolation and corner widths |
 | [JumpProgression.lean](JumpProgression.lean) | Scalar peak and derivative tests | Global peak count and compactness argument |
+| [WeightedFaces.lean](WeightedFaces.lean) | Graph variations, block identities, balancing, convex bounds | Real powers, weight construction, separation and rank conclusions |
 | [GramPower.lean](GramPower.lean) | Real-power tangent bound, finite tensor positivity, diagonal sign, paired trace gap and absorption | Frame normalization, binomial series, derivative representation and geometric conclusions |
 | [Angular.lean](Angular.lean) | Fourier sign induction, scalar mixed sums and limit, projection gap and polynomial sign | Frame normalization, Fourier expansion, variations and symbolic simplification |
 | [Recovery.lean](Recovery.lean) | Finite dispersion and inverse implications, folded blocks and scalar collision algebra | Singular values, stability of kernel and planes, hyperbolic functions and asymptotics |
