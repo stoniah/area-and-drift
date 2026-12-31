@@ -30,6 +30,8 @@ Take all coordinate minors of a frame, then measure that list with an $\ell_p$ n
 
 **How can the global test fail in the gap?** The [local estimate](power-local.md) rules out all sufficiently close pairs. At the endpoint the gap can be as small as a constant times the fourth power of the distance. Only finitely many planes admit this degeneracy. A separate [diagonal orbit argument](power-orbit.md) covers any two distinct planes obtained from one another by stretching the coordinate axes by positive factors, however far apart. A remaining obstruction would have to involve separated planes outside those orbits.
 
+**Can the products change in different proportions?** The [midpoint argument](power-center.md) tests some of these pairs too. If corresponding minors have matching signs, a potential failure singles out one pair of complementary minors by its sign. The trace inequality holds if those two minors change by equal relative magnitudes. Arbitrary relative changes and sign changes remain open in the gap.
+
 **Prior work on this family.** [De Rosa, Firester and Tsiamis, Theorem 1.2 and Remark 2](https://arxiv.org/pdf/2609.20459v2#page=3) proved the uniform scalar condition on a one-sided interval up to two in all dimensions and already disproved the scalar condition for every $p>4$. Their example also yields an expanding projection for every such power by [a short additional calculation in section 8](power-window.md), hence failure of the atomic condition. We missed this comparison in the first version of the projection note.
 
 * [Two-planes in four dimensions](plucker.md) always satisfy the rank lower bound, as the authors proved. Their proof also works in larger ambient spaces for two-planes. Yet at $p=12$ two different planes can have the same first variation kernel. A rational inequality already disproves the stronger property suggested by the numerical experiments.
@@ -88,7 +90,7 @@ The [optimal support](drift-parity.md) contains more than 91 percent of the posi
 
 **How complicated is the optimal density?** [One analytic formula on the whole open interval is impossible](drift-knots.md). There must be at least two interior points where real analyticity fails. If the support is connected with an irrational endpoint in units of $\pi$, there are infinitely many. A description by finitely many analytic pieces extending through their endpoints would need at least five internal derivative jumps at the same odd order. This comes from studying the high Fourier orders where the disk constraints are strict. A [separate boundary estimate](drift-defect.md) shows that the remainder in the uniqueness argument is an atomless positive measure, zero for any optimizer of bounded variation.
 
-**Could a smooth curve still work?** [Even with gaps in the support](drift-roughness.md), there must be at least five distinct interior points without an infinitely differentiable neighborhood. If there are only finitely many such points, at least five interior failures occur at rational multiples of $\pi$. The key observation is that two nonnegative functions vanish wherever the other is positive. How fast their overlap grows under a shift imposes finite smoothness on the optimum. This gives a count without assuming connected support. Locating the breaks precisely still requires additional information.
+**How smooth can the optimal angle density be?** [At least five interior points](drift-volterra.md) have no neighborhood with a square-integrable third derivative, even if the support has gaps. [The overlap argument](drift-roughness.md) uses two nonnegative functions which vanish wherever the other is positive. How fast their overlap grows under a shift imposes the regularity limit. The new fourth-order estimate gives a dichotomy. Either the slacks have infinite second moment or an uncountable set of points on the common boundary has poor regularity. Actual slope changes remain conditional.
 
 **Can we say where it loses smoothness?** [A conditional location theorem](drift-interlace.md) gives at least four specific interior points. Take the last angle in the support, repeatedly add that angle and fold the result back to $[0,\pi]$ by reflection. The second through fifth such points must be singular if the dual inequality is an equality throughout the support interval. Connected support suffices. The same condition is equivalent to an interpolation formula which forces the zeros of two analytic functions to interlace the unused frequency orders, after accounting for the required integer zeros. Whether this condition holds remains open here.
 
@@ -178,6 +180,7 @@ For the parity argument the first two commands below check the long positive int
 python3 -S -W error -B drift_bluestein.py
 python3 -S -W error -B drift_arc.py
 python3 -S -W error -B drift_residues.py
+python3 -S -W error -B drift_volterra.py
 python3 -S -W error -B arc_short.py
 python3 -W error -B tail_check.py
 python3 -W error -B block_check.py
@@ -208,6 +211,7 @@ python3 -W error -B drift_corners.py
 python3 -W error -B drift_progressions.py
 python3 -W error -B power_local.py
 python3 -W error -B power_orbit.py
+python3 -W error -B power_center.py
 python3 -W error -B trace_search.py
 ~~~
 
@@ -222,7 +226,7 @@ lake exe cache get
 bash check-lean.sh
 ```
 
-Each file prints axiom dependencies. The 58 files report 441 statements in total. The scope of these checks is limited.
+Each file prints axiom dependencies. The 60 files report 456 statements in total. The scope of these checks is limited.
 
 | File | Machine-checked part | Main steps outside Lean |
 | --- | --- | --- |
@@ -231,6 +235,7 @@ Each file prints axiom dependencies. The 58 files report 441 statements in total
 | [BlockArea.lean](BlockArea.lean) | Eigenvalue bounds, curvature absorption, mixture and finite Jensen obstruction | Uniform block estimates and the exterior norm construction |
 | [EllipticBarrier.lean](EllipticBarrier.lean) | Matrix repair, mass and balance, trace estimate, tilt threshold algebra, rank-one and transition tests | Orbit averaging, hard-edge limits, smooth construction |
 | [EdgeRoot.lean](EdgeRoot.lean) | Exponential and gamma bounds, angular monotonicity and two determinant identities | Random matrix laws, integration and integer program |
+| [VolterraTest.lean](VolterraTest.lean) | Bootstrap and order-seven improvement, exponential and finite sum bounds, overlap and index tests | Numerical enumeration, renewal analysis, localization and the limit measure |
 | [Roughness.lean](Roughness.lean) | Impossibility of simultaneous moment cancellation, finite differences and frequency overlap | Renewal, Fourier localization and boundary arguments |
 | [ResidueSigns.lean](ResidueSigns.lean) | Envelope argument, finite remainder, low-frequency tests, paired poles, moment sign | Rational certificate, Fourier series and smoothness conclusions |
 | [Interlace.lean](Interlace.lean) | Signed kernel, moment division and propagation of a finite cosine bound | Critical sampling, infinite series and singularity transfer |
@@ -270,6 +275,7 @@ Each file prints axiom dependencies. The 58 files report 441 statements in total
 | [ShortRelations.lean](ShortRelations.lean) | Sine and correlation inequalities, attenuations and two-disk estimate | Lattice transfer, finiteness and attainment |
 | [JumpLadder.lean](JumpLadder.lean) | Alias signs and splitting, coefficient signs under the recurrences and Basel bound, finite variance collapse, scale and slope implications | Moment limits, interpolation, uniform positivity, isolation and corner widths |
 | [JumpProgression.lean](JumpProgression.lean) | Scalar peak and derivative tests | Global peak count and compactness argument |
+| [PowerCenter.lean](PowerCenter.lean) | Midpoint and trace algebra, affine and chord estimates, balancing and sign compensation | Moment interpolation, series and the plane reduction |
 | [PowerOrbit.lean](PowerOrbit.lean) | Balancing, numerical margins and the trace implication from the scalar estimate | Orbit reduction and hyperbolic estimates |
 | [PowerLocal.lean](PowerLocal.lean) | Critical coefficient, signs, secant and midpoint estimates under stated hypotheses | The Taylor expansion, uniformity and rank consequence |
 | [PowerWindow.lean](PowerWindow.lean) | Simple completion, strict support under block hypotheses, threshold algebra and an exact expanding round trip | Real-power inequalities, second variation, global argument and switching equivalence |
